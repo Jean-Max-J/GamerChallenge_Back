@@ -1,14 +1,18 @@
 {
-  "editor.defaultFormatter": "rvest.vs-code-prettier-eslint",
+  "editor.defaultFormatter": "dbaeumer.vscode-eslint",
   "editor.formatOnType": false, // required
   "editor.formatOnPaste": true, // optional
   "editor.formatOnSave": true,
   "prettier.requireConfig": true,
   "editor.formatOnSaveMode": "file", // required to format on save
   "files.autoSave": "onFocusChange", // optional but recommended
-  "vs-code-prettier-eslint.prettierLast": false, // set as "true" to run 'prettier' last not first
   "editor.codeActionsOnSave": {
     "source.fixAll": "always",
     "source.fixAll.eslint": "always"
   },
+  "workbench.commandPalette.preserveInput": false,
+  "workbench.settings.openDefaultSettings": false,
+  "json.format.enable": true,
+  "json.schemaDownload.enable": true,
+  "json.validate.enable": false,
 }
