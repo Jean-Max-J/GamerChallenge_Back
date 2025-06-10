@@ -71,7 +71,7 @@ User.init (
     },
 
     {sequelize,
-        tableName: 'utilisateurs',
+        tableName: 'users',
         modelName: 'User',
     }
 );
