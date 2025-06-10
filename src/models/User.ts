@@ -1,7 +1,6 @@
 import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
-// les attributs du USER
 export type UserAttributes = {
     id: number;
     pseudo:string;
@@ -13,13 +12,11 @@ export type UserAttributes = {
     registration: Date;
 };
 
-// Tous les champs sont obligatoires
 export type UserCreation = UserAttributes;
 
-// classe du model
 export class User 
 extends Model<UserAttributes, UserCreation>
-// implements = la classe liste toutes les propriétes.
+
 implements UserAttributes {
     public id: number = 0;
     public pseudo: string = '';
@@ -29,16 +26,14 @@ implements UserAttributes {
     public isVerified: boolean = false;
     public password: string = '';
     public registration: Date = new Date; 
-  // je précise les types pour chaque champ
- 
 }
-// Je défini les colonnes & options du model
 User.init (
     {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,
             autoIncrement: true,
+            allowNull: false,
         },
         pseudo: {
             type: DataTypes.STRING,
@@ -46,9 +41,11 @@ User.init (
         },
         firtsname: {
             type: DataTypes.STRING,
+            allowNull: false,
         },
         lastname: {
-            type: DataTypes.STRING
+            type: DataTypes.STRING,
+            allowNull: false,
         },
         email: {
             type: DataTypes.STRING,
@@ -60,13 +57,16 @@ User.init (
         },
         isVerified: {
             type: DataTypes.BOOLEAN,
+            allowNull: false,
         },
         password: {
             type: DataTypes.STRING,
+            allowNull: false
         },
         registration: {
             type: DataTypes.DATE,
             defaultValue: DataTypes.NOW, // date d'aujourd'hui par défaut
+            allowNull: false,
         },
     },
 
