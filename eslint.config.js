@@ -6,10 +6,15 @@ import prettier from 'eslint-plugin-prettier'
 export default tseslint.config(
   { ignores: ['dist'] },
   {
-    files: ['**/*.ts'],
+    files: ['*/.ts'],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.node,
+      parser: '@typescript-eslint/parser',
+      parserOptions: {
+        project: './tsconfig.json',
+        tsconfigRootDir: '.',
+      },
     },
     plugins: {
       prettier,
