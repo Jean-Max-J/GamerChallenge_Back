@@ -5,12 +5,12 @@ import sequelize from "../configs/sequelize";
 export type UserAttributes = {
     id: number;
     pseudo:string;
-    prenom: string;
-    nom: string;
+    firtsname: string;
+    lastname: string;
     email: string;
-    verifier: boolean;
-    mot_de_passe: string;
-    date_inscription: Date;
+    isVerified: boolean;
+    password: string;
+    registration: Date;
 };
 
 // Tous les champs sont obligatoires
@@ -21,15 +21,16 @@ export class User
 extends Model<UserAttributes, UserCreation>
 // implements = la classe liste toutes les propriétes.
 implements UserAttributes {
+    public id: number = 0;
+    public pseudo: string = '';
+    public firtsname: string = '';
+    public lastname: string = '';
+    public email: string = '';
+    public isVerified: boolean = false;
+    public password: string = '';
+    public registration: Date = new Date; 
   // je précise les types pour chaque champ
-   public id: number = 0;
-   public pseudo: string = '';
-   public prenom: string = '';
-   public nom: string = '';
-   public email: string = '';
-   public verifier: boolean = false;
-   public mot_de_passe: string = '';
-   public date_inscription: Date = new Date; 
+ 
 }
 // Je défini les colonnes & options du model
 User.init (
@@ -43,6 +44,12 @@ User.init (
             type: DataTypes.STRING,
             allowNull: false,
         },
+        firtsname: {
+            type: DataTypes.STRING,
+        },
+        lastname: {
+            type: DataTypes.STRING
+        },
         email: {
             type: DataTypes.STRING,
             allowNull: false,
@@ -51,16 +58,16 @@ User.init (
                 isEmail: true,
             },
         },
-        mot_de_passe: {
+        isVerified: {
             type: DataTypes.BOOLEAN,
         },
-        date_inscription: {
+        password: {
+            type: DataTypes.STRING,
+        },
+        registration: {
             type: DataTypes.DATE,
             defaultValue: DataTypes.NOW, // date d'aujourd'hui par défaut
         },
-        verifier: "",
-        prenom: "",
-        nom: ""
     },
 
     {sequelize,

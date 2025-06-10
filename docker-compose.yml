@@ -1,15 +1,28 @@
-version: '3.8'
 
-services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
-    ports:
-      - "3000:3000"
+  services:
+    app:
+      build: 
+          context: .
+          dockerfile: Dockerfile.dev
     volumes:
+      
       - ./:/app
       - /app/node_modules
     env_file:
-      - ./.env
+    - ./.env
+    depends_on:
+    - database
     command: npm run dev
+
+  database:
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: gameradmin
+      POSTGRES_PASSWORD: admin1234
+      POSTGRES_DB: gamerchallenges
+    volumes:
+    - postgres_data:/var/lib/postgresql/data
+
+  volumes:
+    postgres_data:
