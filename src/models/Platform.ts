@@ -2,25 +2,25 @@ import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // les attributs
-export type PlateformeAttributes = {
+export type PlatformAttributes = {
     id: number;
     name:string;
 };
 
 // Tous les champs sont obligatoires
-export type PlateformeCreation = PlateformeAttributes;
+export type PlatformCreation = PlatformAttributes;
 
 // classe du model
-export class Plateforme
-extends Model<PlateformeAttributes, PlateformeCreation>
+export class Platform
+extends Model<PlatformAttributes, PlatformCreation>
 // implements = la classe liste toutes les propriétes.
-implements PlateformeAttributes {
+implements PlatformAttributes {
     public id : number = 0;
     public name: string = '';
 
 }
 // Je défini les colonnes & options du model
-Plateforme.init (
+Platform.init (
     {
         id: {
             type: DataTypes.INTEGER,
@@ -37,8 +37,8 @@ Plateforme.init (
 
     {sequelize,
         tableName: 'plateformes',
-        modelName: 'Plateforme',
+        modelName: 'Platform',
     }
 );
 
-export default Plateforme; 
+export default Platform; 
