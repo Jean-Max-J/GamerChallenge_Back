@@ -1,4 +1,13 @@
+
+
+BEGIN;
+
+DROP TABLE IF EXISTS "users", "games", "genres", "platforms", "challenges", "participations", "vote_challenges", "vote_participations", "game_genres", "game_platforms";
+
+
 -- Table des utilisateurs
+
+
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
   pseudo VARCHAR(255) NOT NULL,
@@ -28,7 +37,7 @@ CREATE TABLE genres (
 );
 
 -- Table des plateformes
-CREATE TABLE plateformes (
+CREATE TABLE platforms (
   id SERIAL PRIMARY KEY,
   name VARCHAR(255) NOT NULL UNIQUE
 );
@@ -83,3 +92,5 @@ CREATE TABLE game_platforms (
   plateformeId INTEGER NOT NULL REFERENCES plateformes(id) ON DELETE CASCADE,
   PRIMARY KEY (gameId, plateformeId)
 );
+
+COMMIT;
