@@ -1,7 +1,7 @@
 import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
-// les attributs du USER
+// les attributs
 export type GameAttributes = {
     id: number;
     name:string;
@@ -20,33 +20,57 @@ export class Game
 extends Model<GameAttributes, GameCreation>
 // implements = la classe liste toutes les propriétes.
 implements GameAttributes {
-    name: string;
-    slug: string;
-    synopsis: string;
-    releaseDate: Date;
-    editor: string;
-    developper: string;
-    public id: number = 0;
-    public pseudo: string = '';
-    public firtsname: string = '';
-    public lastname: string = '';
-    public email: string = '';
-    public isVerified: boolean = false;
-    public password: string = '';
-    public registration: Date = new Date; 
+    public id : number = 0;
+    public name: string = '';
+    public slug: string = '';
+    public synopsis: string ='' ;
+    public releaseDate: Date = new Date;
+    public editor: string = '';
+    public developper: string = '';
+
   // je précise les types pour chaque champ
  
 }
 // Je défini les colonnes & options du model
-User.init (
+Game.init (
     {
-       
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+            allowNull: false,
+        },
+        name: {
+            type: DataTypes.STRING,
+            unique: true,
+            allowNull: false,
+        },
+        slug: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        synopsis: {
+            type: DataTypes.STRING,
+            allowNull: true
+        },
+        releaseDate: {
+            type: DataTypes.DATE,
+            allowNull: false,
+        },
+        editor: {
+            type: DataTypes.STRING,
+            allowNull: true,
+        },
+        developper: {
+            type: DataTypes.STRING,
+            allowNull: true,
+        },
     },
 
     {sequelize,
-        tableName: 'utilisateurs',
-        modelName: 'User',
+        tableName: 'games',
+        modelName: 'Game',
     }
 );
 
-export default User; 
+export default Game; 
