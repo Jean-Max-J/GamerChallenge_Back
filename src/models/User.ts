@@ -1,21 +1,12 @@
 import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
-export type UserAttributes = {
-    id: number;
-    pseudo:string;
-    firtsname: string;
-    lastname: string;
-    email: string;
-    isVerified: boolean;
-    password: string;
-    registration: Date;
-};
+import { UserAttributes } from "@/@types/userAttributes";
 
-export type UserCreation = UserAttributes;
+
 
 export class User 
-extends Model<UserAttributes, UserCreation>
+extends Model<UserAttributes>
 
 implements UserAttributes {
     public id: number = 0;

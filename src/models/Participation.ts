@@ -2,21 +2,14 @@ import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // les attributs
-export type ParticipationAttributes = {
-    id: number;
-    videoUrl:string;
-    description: string;
-    dateSubmit: Date;
-    userId: number;
-    challengeId: number;
-};
+import { ParticipationAttributes } from "@/@types/participationAttributes";
 
 // Tous les champs sont obligatoires
-export type ParticipationCreation = ParticipationAttributes;
+
 
 // classe du model
 export class Participation
-extends Model<ParticipationAttributes, ParticipationCreation>
+extends Model<ParticipationAttributes>
 // implements = la classe liste toutes les propriétes.
 implements ParticipationAttributes {
 

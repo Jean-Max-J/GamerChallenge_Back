@@ -2,17 +2,14 @@ import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // les attributs
-export type PlatformAttributes = {
-    id: number;
-    name:string;
-};
+import { PlatformAttributes } from "@/@types/platformAttributes";
 
 // Tous les champs sont obligatoires
-export type PlatformCreation = PlatformAttributes;
+
 
 // classe du model
 export class Platform
-extends Model<PlatformAttributes, PlatformCreation>
+extends Model<PlatformAttributes>
 // implements = la classe liste toutes les propriétes.
 implements PlatformAttributes {
     public id : number = 0;

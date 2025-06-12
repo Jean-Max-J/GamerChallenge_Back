@@ -2,22 +2,14 @@ import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // les attributs
-export type GameAttributes = {
-    id: number;
-    name:string;
-    slug: string;
-    synopsis: string;
-    releaseDate: Date;
-    editor: string;
-    developper: string;
-};
+import { GameAttributes } from "@/@types/gameAttributes";
 
 // Tous les champs sont obligatoires
-export type GameCreation = GameAttributes;
+
 
 // classe du model
 export class Game
-extends Model<GameAttributes, GameCreation>
+extends Model<GameAttributes>
 // implements = la classe liste toutes les propriétes.
 implements GameAttributes {
     public id : number = 0;

@@ -2,17 +2,14 @@ import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // les attributs
-export type GenreAttributes = {
-    id: number;
-    name:string;
-};
+import { GenreAttributes } from "@/@types/genreAttributes";
 
 // Tous les champs sont obligatoires
-export type GenreCreation = GenreAttributes;
+;
 
 // classe du model
 export class Genre
-extends Model<GenreAttributes, GenreCreation>
+extends Model<GenreAttributes>
 // implements = la classe liste toutes les propriétes.
 implements GenreAttributes {
     public id : number = 0;

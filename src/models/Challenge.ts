@@ -2,23 +2,12 @@ import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // les attributs
-export type ChallengeAttributes = {
-    id: number;
-    title:string;
-    slug: string;
-    description: string;
-    rules: string;
-    creationDate: Date;
-    userId: number; // Foreign key vers la table User
-    gameId: number // Foreign key vers la table Game
-};
+import { ChallengeAttributes } from "@/@types/challengeAttributes";
 
-// Tous les champs sont obligatoires
-export type ChallengeCreation = ChallengeAttributes;
 
 // classe du model
 export class Challenge
-extends Model<ChallengeAttributes, ChallengeCreation>
+extends Model<ChallengeAttributes>
 // implements = la classe liste toutes les propriétes.
 implements ChallengeAttributes {
     public id : number = 0;
