@@ -1,45 +1,40 @@
 import { DataTypes, Model} from "sequelize";
 import sequelize from "../configs/sequelize";
 
-// les attributs du USER
-export type UserAttributes = {
-    id: number;
-    pseudo:string;
-    prenom: string;
-    nom: string;
-    email: string;
-    verifier: boolean;
-    mot_de_passe: string;
-    date_inscription: Date;
-};
+import { UserAttributes } from "@/@types/userAttributes";
 
-// Tous les champs sont obligatoires
-export type UserCreation = UserAttributes;
 
-// classe du model
+
 export class User 
-extends Model<UserAttributes, UserCreation>
-// implements = la classe liste toutes les propriétes.
+extends Model<UserAttributes>
+
 implements UserAttributes {
-  // je précise les types pour chaque champ
-   public id: number = 0;
-   public pseudo: string = '';
-   public prenom: string = '';
-   public nom: string = '';
-   public email: string = '';
-   public verifier: boolean = false;
-   public mot_de_passe: string = '';
-   public date_inscription: Date = new Date; 
+    public id: number = 0;
+    public pseudo: string = '';
+    public firtsname: string = '';
+    public lastname: string = '';
+    public email: string = '';
+    public isVerified: boolean = false;
+    public password: string = '';
+    public registration: Date = new Date; 
 }
-// Je défini les colonnes & options du model
 User.init (
     {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true,
             autoIncrement: true,
+            allowNull: false,
         },
         pseudo: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        firtsname: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        lastname: {
             type: DataTypes.STRING,
             allowNull: false,
         },
@@ -51,20 +46,23 @@ User.init (
                 isEmail: true,
             },
         },
-        mot_de_passe: {
+        isVerified: {
             type: DataTypes.BOOLEAN,
+            allowNull: false,
         },
-        date_inscription: {
+        password: {
+            type: DataTypes.STRING,
+            allowNull: false
+        },
+        registration: {
             type: DataTypes.DATE,
             defaultValue: DataTypes.NOW, // date d'aujourd'hui par défaut
+            allowNull: false,
         },
-        verifier: "",
-        prenom: "",
-        nom: ""
     },
 
     {sequelize,
-        tableName: 'utilisateurs',
+        tableName: 'users',
         modelName: 'User',
     }
 );
