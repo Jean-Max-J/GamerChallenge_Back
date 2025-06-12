@@ -2,7 +2,7 @@
 
 import Challenge from "../models/Challenge";
 import Game from "../models/Game";
-import Genre from "../models/Game";
+import Genre from "../models/Genre";
 import Participation from "../models/Participation";
 import Platform from "./Platform";
 import User from "../models/User";

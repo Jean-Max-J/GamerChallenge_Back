@@ -37,7 +37,7 @@ VoteChallenge.init (
         userId: {
             type: DataTypes.INTEGER,
             allowNull: false,
-            references: { model: 'User', key: 'id' },
+            references: { model: 'users', key: 'id' },
         },
         date_Vote: {
             type: DataTypes.DATE,

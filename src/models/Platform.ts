@@ -36,7 +36,7 @@ Platform.init (
     },
 
     {sequelize,
-        tableName: 'plateformes',
+        tableName: 'platforms',
         modelName: 'Platform',
     }
 );

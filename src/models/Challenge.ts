@@ -66,7 +66,7 @@ Challenge.init (
             references: { model: 'users', key: 'id' },
         },
         gameId: {
-            type: DataTypes.STRING,
+            type: DataTypes.INTEGER,
             allowNull: false,
             references: { model: 'games', key: 'id' },
         },

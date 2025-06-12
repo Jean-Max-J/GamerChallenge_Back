@@ -57,13 +57,13 @@ Participation.init (
         userId: {
             type: DataTypes.INTEGER,
             allowNull: false,
-            references: { model: 'User', key: 'id' },
+            references: { model: 'users', key: 'id' },
         },
 
         challengeId: {
             type: DataTypes.INTEGER,
             allowNull: false,
-            references: { model: 'Challenge', key: 'id' },
+            references: { model: 'challenges', key: 'id' },
         },
     },
 
