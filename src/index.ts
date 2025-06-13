@@ -10,7 +10,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // on initialise CORS
-app.use(GamesRoutes)
+
 app.use(cors({
   //Origin lui donnée le site autorisés
   // à accéder à l'API
@@ -23,6 +23,7 @@ app.use(cors({
 }));
 
 app.use(routerChallenges)
+app.use(GamesRoutes)
 
 app.listen(Number(PORT), async () => {
   try {

@@ -1,5 +1,5 @@
 import express from 'express';
-import {GameController} from '../controllers/GameController';
+import {GameController} from '../controllers/gameController';
 
 const router = express.Router();
 
