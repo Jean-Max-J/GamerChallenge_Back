@@ -11,7 +11,7 @@ extends Model<UserAttributes>
 implements UserAttributes {
     public id: number = 0;
     public pseudo: string = '';
-    public firtsname: string = '';
+    public firstname: string = '';
     public lastname: string = '';
     public email: string = '';
     public isVerified: boolean = false;
@@ -30,7 +30,7 @@ User.init (
             type: DataTypes.STRING,
             allowNull: false,
         },
-        firtsname: {
+        firstname: {
             type: DataTypes.STRING,
             allowNull: false,
         },
