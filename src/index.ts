@@ -2,16 +2,26 @@ import express from 'express';
 import sequelize from './configs/sequelize'; // ✅ ton fichier de config Sequelize
 import dotenv from 'dotenv';
 import routerChallenges from './routes/challengeRoutes';
-
+import cors from 'cors';
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.get('/', (_, res) => {
-  res.send('Test');
-});
+// on initialise CORS
+app.use(cors({
+
+  //Origin lui donnée le site autorisés
+  // à accéder à l'API
+  "origin": 'http://localhost:5173',
+  //Les différentes méthodes autorisées pour les requêtes
+  "methods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
+  //et les credentials pour les cookies etc...
+  credentials: true,
+}));
+
 app.use(routerChallenges)
+
 app.listen(Number(PORT), async () => {
   try {
     await sequelize.authenticate(); // test de la connexion
