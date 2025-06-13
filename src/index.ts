@@ -2,6 +2,7 @@ import express from 'express';
 import sequelize from './configs/sequelize'; // ✅ ton fichier de config Sequelize
 import dotenv from 'dotenv';
 
+
 dotenv.config();
 
 const app = express();

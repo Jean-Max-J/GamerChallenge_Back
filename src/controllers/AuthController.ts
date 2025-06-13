@@ -5,7 +5,6 @@ import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
 import User from '@/models/User';  
 // Je recup la clé secrete et la string dit à ts que c'est pas undefined
-const jwtSecretKey = process.env.JWT_SECRET_KEY as string;
 
 
 // ** Créer un compte
@@ -35,16 +34,11 @@ export async function signUp(req: Request, res: Response) {
         id: 0 // sera ajouté par sequlize
     });
 
-    // Token avec l'id, signé et valabe 1h 
-    const token = jwt.sign({ id: user.id }, jwtSecretKey, {
-      expiresIn: '1h',
-    });
-
     // On ne renvoit pas le mdp pour ne pas le renvoyer au client
     const UserData = user.toJSON();
     delete (UserData as any).password;
 
-    return res.status(201).json({ token, user: UserData });
+    return res.status(201).json({ user: UserData });
   } catch (err: any) {
     console.error(err);
     // Erreur si la création ne se fait pas
@@ -75,12 +69,20 @@ export async function login(req: Request, res: Response) {
     }
 
     
-    const token = jwt.sign({ id: user.id }, jwtSecretKey, {
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET_KEY as string, {
       expiresIn: '1h',
     });
 
+   
+
+    const refreshToken = jwt.sign(
+    { id: user.id },
+    process.env.JWT_REFRESH_SECRET_KEY as string,
+    { expiresIn: "7d" }
+  );
+
     const UserData = user.toJSON();
-    delete (UserData as any).password;
+    delete (UserData as any).password; // ne pas renvoyer le mdp au client
 
     return res.json({ token, user: UserData });
   } catch (err: any) {
