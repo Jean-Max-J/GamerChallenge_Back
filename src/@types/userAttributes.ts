@@ -1,7 +1,7 @@
 export type UserAttributes = {
     id: number;
     pseudo:string;
-    firtsname: string;
+    firstname: string;
     lastname: string;
     email: string;
     isVerified: boolean;
