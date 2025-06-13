@@ -1,6 +1,7 @@
 import express from 'express';
 import sequelize from './configs/sequelize'; // ✅ ton fichier de config Sequelize
 import dotenv from 'dotenv';
+import routerChallenges from './routes/challengeRoutes';
 import cors from 'cors';
 dotenv.config();
 
@@ -18,6 +19,8 @@ app.use(cors({
   //et les credentials pour les cookies etc...
   credentials: true,
 }));
+
+app.use(routerChallenges)
 
 app.listen(Number(PORT), async () => {
   try {
