@@ -5,7 +5,7 @@ import { Challenge, User, Game, Participation, VoteChallenge } from "../models/A
 
 export const createChallenge = async (req: Request, res: Response) => {
   try {
-    const {title, description, userId, gameId, rules} = req.body;
+    const {title, description, user_id, game_id, rules} = req.body;
 
     const newChallenge = await Challenge.create({
       title,
@@ -13,8 +13,8 @@ export const createChallenge = async (req: Request, res: Response) => {
       rules,
       slug: title.toLowerCase().replace(/\s+/g, "-"),
       creationDate: new Date(),
-      userId,
-      gameId,
+      user_id,
+      game_id,
       id: 0
     });
 
@@ -29,10 +29,10 @@ export const getAllChallenges = async (_req: Request, res: Response) => {
   try {
     const challenges = await Challenge.findAll({
       include : [
-        {model: User, as: "creator", attributes:["id","username"]},
-        {model: Game, as: "game"},
-        {model: Participation, as : "participations"},
-        {model: VoteChallenge, as: "Votes"},
+        {model: User , attributes:["id","username"]},
+        {model: Game },
+        {model: Participation },
+        {model: VoteChallenge },
       ]
     });
     res.status(200).json(challenges);
@@ -68,7 +68,7 @@ try {
 export const updateChallenge = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
-    const { title, description, rules, gameId} = req.body;
+    const { title, description, rules, game_id} = req.body;
 
     const challenge = await Challenge.findByPk(Number(id));
     if (!challenge) {
@@ -81,7 +81,7 @@ export const updateChallenge = async (req: Request, res: Response): Promise<void
       description,
       rules,
       slug: title.toLowerCase().replace(/\s+/g, "-"),
-      gameId,
+      game_id,
     });
 
     res.status(200).json(challenge);

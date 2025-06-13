@@ -10,12 +10,12 @@ const PORT = process.env.PORT || 3000;
 
 // on initialise CORS
 app.use(cors({
-
   //Origin lui donnée le site autorisés
   // à accéder à l'API
-  "origin": 'http://localhost:5173',
+   "origin": "*",
+  //"origin": 'http://localhost:5173',
   //Les différentes méthodes autorisées pour les requêtes
-  "methods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
+  "methods": "*",
   //et les credentials pour les cookies etc...
   credentials: true,
 }));

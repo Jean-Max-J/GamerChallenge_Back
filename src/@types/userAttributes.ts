@@ -1,6 +1,6 @@
 export type UserAttributes = {
     id: number;
-    pseudo:string;
+    username:string;
     firstname: string;
     lastname: string;
     email: string;

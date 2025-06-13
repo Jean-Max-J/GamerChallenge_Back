@@ -6,9 +6,9 @@ import { VoteChallengeAttributes } from "@/@types/voteChallengeAttributes";
 // Créer un vote pour un challenge
 export const voteChallenge = async (req: Request, res: Response) => {
   try {
-    const { userId, challengeId } = req.body;
+    const { user_id, challenge_id } = req.body;
 
-    const vote = await VoteChallenge.create({ userId, challengeId } as VoteChallengeAttributes);
+    const vote = await VoteChallenge.create({ user_id, challenge_id } as VoteChallengeAttributes);
 
     res.status(201).json(vote);
   } catch (error) {

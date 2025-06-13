@@ -12,8 +12,8 @@ const jwtSecretKey = process.env.JWT_SECRET_KEY as string;
 export async function signUp(req: Request, res: Response) {
   try {
     // Forcer ts à considèrer req.body comme un objet contenant ces champs
-    const { pseudo, firstname, lastname, email, password } = req.body as {
-      pseudo: string; 
+    const { username, firstname, lastname, email, password } = req.body as {
+      username: string; 
       firstname: string;
       lastname: string; 
       email: string;
@@ -25,13 +25,13 @@ export async function signUp(req: Request, res: Response) {
 
     //le new user est stocké dans la bdd via Sequelzie 
     const user = await User.create({
-        pseudo,
+        username,
         firstname,
         lastname,
         email,
         password: hashed, // le mdp sera remplacé par le hash généré par argon2
-        isVerified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
-        registration: new Date(),
+        is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
+        created_at: new Date(),
         id: 0 // sera ajouté par sequlize
     });
 

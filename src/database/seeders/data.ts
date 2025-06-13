@@ -1,4 +1,4 @@
-import sequelize from '../../configs/sequelize'; // ton instance Sequelize configurée
+import sequelize from '../../configs/sequelize';
 
 async function seed() {
   const queryInterface = sequelize.getQueryInterface();
@@ -8,7 +8,7 @@ async function seed() {
     // USERS
     await queryInterface.bulkInsert('users', [
       {
-        pseudo: 'alice',
+        username: 'alice',
         firstname: 'Alice',
         lastname: 'Dupont',
         email: 'alice@example.com',
@@ -18,7 +18,7 @@ async function seed() {
         updated_at: now,
       },
       {
-        pseudo: 'bob',
+        username: 'bob',
         firstname: 'Bob',
         lastname: 'Martin',
         email: 'bob@example.com',
@@ -60,26 +60,26 @@ async function seed() {
       { name: 'Puzzle', created_at: now, updated_at: now },
     ]);
 
-    // PLATEFORMES
+    // PLATFORMS
     await queryInterface.bulkInsert('platforms', [
       { name: 'PC', created_at: now, updated_at: now },
       { name: 'Switch', created_at: now, updated_at: now },
       { name: 'Mobile', created_at: now, updated_at: now },
     ]);
 
-    // GAME_GENRES
+    // GAME_GENRES (many-to-many)
     await queryInterface.bulkInsert('game_genres', [
       { game_id: 1, genre_id: 1, created_at: now, updated_at: now },
       { game_id: 1, genre_id: 2, created_at: now, updated_at: now },
       { game_id: 2, genre_id: 2, created_at: now, updated_at: now },
     ]);
 
-    // GAME_PLATFORMS
+    // GAME_PLATFORMS (many-to-many)
     await queryInterface.bulkInsert('game_platforms', [
-      { game_id: 1, plateforme_id: 1, created_at: now, updated_at: now },
-      { game_id: 1, plateforme_id: 2, created_at: now, updated_at: now },
-      { game_id: 2, plateforme_id: 2, created_at: now, updated_at: now },
-      { game_id: 2, plateforme_id: 3, created_at: now, updated_at: now },
+      { game_id: 1, platform_id: 1, created_at: now, updated_at: now },
+      { game_id: 1, platform_id: 2, created_at: now, updated_at: now },
+      { game_id: 2, platform_id: 2, created_at: now, updated_at: now },
+      { game_id: 2, platform_id: 3, created_at: now, updated_at: now },
     ]);
 
     // CHALLENGES
@@ -90,8 +90,8 @@ async function seed() {
         description: 'Terminer le château le plus vite possible',
         rules: 'Temps <= 5min',
         creation_date: new Date('2025-06-10'),
-        userId: 1,
-        gameId: 1,
+        user_id: 1,
+        game_id: 1,
         created_at: now,
         updated_at: now,
       },
@@ -101,8 +101,8 @@ async function seed() {
         description: 'Récupérer 100 pièces en une partie',
         rules: 'Coins >= 100',
         creation_date: new Date('2025-06-10'),
-        userId: 2,
-        gameId: 2,
+        user_id: 2,
+        game_id: 2,
         created_at: now,
         updated_at: now,
       },
@@ -114,8 +114,8 @@ async function seed() {
         video_url: 'http://vid.io/1',
         description: 'Ma run rapide',
         date_submit: new Date('2025-06-11'),
-        userId: 2,
-        challengeId: 1,
+        user_id: 2,
+        challenge_id: 1,
         created_at: now,
         updated_at: now,
       },
@@ -123,43 +123,43 @@ async function seed() {
         video_url: 'http://vid.io/2',
         description: 'tout ramassé',
         date_submit: new Date('2025-06-11'),
-        userId: 1,
-        challengeId: 2,
+        user_id: 1,
+        challenge_id: 2,
         created_at: now,
         updated_at: now,
       },
     ]);
 
-    // VOTE_CHALLENGES
-    await queryInterface.bulkInsert('vote_challenges', [
+    // CHALLENGE_VOTES (renommé table en lowercase + underscore pour cohérence)
+    await queryInterface.bulkInsert('challenge_votes', [
       {
-        userId: 2,
-        challengeId: 1,
+        user_id: 2,
+        challenge_id: 1,
         date_vote: new Date('2025-06-11'),
         created_at: now,
         updated_at: now,
       },
       {
-        userId: 1,
-        challengeId: 2,
+        user_id: 1,
+        challenge_id: 2,
         date_vote: new Date('2025-06-11'),
         created_at: now,
         updated_at: now,
       },
     ]);
 
-    // VOTE_PARTICIPATIONS
-    await queryInterface.bulkInsert('vote_participations', [
+    // PARTICIPATION_VOTES
+    await queryInterface.bulkInsert('participation_votes', [
       {
-        userId: 1,
-        participationId: 1,
+        user_id: 1,
+        participation_id: 1,
         date_vote: new Date('2025-06-11'),
         created_at: now,
         updated_at: now,
       },
       {
-        userId: 2,
-        participationId: 2,
+        user_id: 2,
+        participation_id: 2,
         date_vote: new Date('2025-06-11'),
         created_at: now,
         updated_at: now,

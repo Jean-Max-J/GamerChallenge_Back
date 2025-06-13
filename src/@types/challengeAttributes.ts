@@ -5,6 +5,6 @@ export type ChallengeAttributes = {
     description: string;
     rules: string;
     creationDate: Date;
-    userId: number; // Foreign key vers la table User
-    gameId: number // Foreign key vers la table Game
+    user_id: number; // Foreign key vers la table User
+    game_id: number // Foreign key vers la table Game
 };

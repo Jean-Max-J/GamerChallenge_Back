@@ -1,70 +1,82 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
 
-// les attributs
+// Attributs TypeScript du modèle
 import { ChallengeAttributes } from "@/@types/challengeAttributes";
 
-
-// classe du model
 export class Challenge
-extends Model<ChallengeAttributes>
-// implements = la classe liste toutes les propriétes.
-implements ChallengeAttributes {
-    public id : number = 0;
-    public title: string = '';
-    public slug: string = '';
-    public description: string = '';
-    public rules: string = '';
-    public creationDate: Date = new Date;
-    public userId: number = 0;
-    public gameId: number = 0;
-}
-// Je défini les colonnes & options du model
-Challenge.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
-        title: {
-            type: DataTypes.STRING,
-            unique: true,
-            allowNull: false,
-        },
-        slug: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        description: {
-            type: DataTypes.STRING,
-            allowNull: true,
-        },
-        rules: {
-            type:DataTypes.STRING,
-            allowNull: false,
-        },
-        creationDate: {
-            type: DataTypes.DATE,
-            allowNull: false,
-        },
-        userId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'users', key: 'id' },
-        },
-        gameId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'games', key: 'id' },
-        },
-    },
+  extends Model<ChallengeAttributes>
+  implements ChallengeAttributes
+{
+  public id!: number;
+  public title!: string;
+  public slug!: string;
+  public description!: string;
+  public rules!: string;
+  public creationDate!: Date;
+  public user_id!: number;
+  public game_id!: number;
 
-    {sequelize,
-        tableName: 'challenges',
-        modelName: 'Challenge',
-    }
+  public readonly createdAt!: Date;
+  public readonly updatedAt!: Date;
+}
+
+// Définition du modèle Sequelize
+Challenge.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    title: {
+      type: DataTypes.STRING,
+      unique: true,
+      allowNull: false,
+    },
+    slug: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    description: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    rules: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    creationDate: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      field: 'creation_date',
+    },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      field: 'user_id',
+      references: {
+        model: 'users',
+        key: 'id',
+      },
+    },
+    game_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      field: 'game_id',
+      references: {
+        model: 'games',
+        key: 'id',
+      },
+    },
+  },
+  {
+    sequelize,
+    tableName: 'challenges',
+    modelName: 'Challenge',
+    underscored: true,
+  }
 );
 
-export default Challenge; 
+export default Challenge;

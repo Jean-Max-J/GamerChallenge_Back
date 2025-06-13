@@ -1,58 +1,49 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-
-// les attributs
 import { VoteParticipationAttributes } from "@/@types/voteParticipationAttributes";
 
-// Tous les champs sont obligatoires
-
-
-// classe du model
 export class VoteParticipation
-extends Model<VoteParticipationAttributes>
-// implements = la classe liste toutes les propriétes.
-implements VoteParticipationAttributes {
-    public id : number = 0;
-    public userId: number = 0;
-    public participation_id: number = 0;
-    public date_Vote: Date = new Date;
-
-  // je précise les types pour chaque champ
- 
+  extends Model<VoteParticipationAttributes>
+  implements VoteParticipationAttributes
+{
+  public id!: number;
+  public user_id!: number;
+  public participation_id!: number;
+  public date_vote!: Date;
 }
-// Je défini les colonnes & options du model
-VoteParticipation.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
 
-        userId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'users', key: 'id' },
-        },
-
-        participation_id: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'participations', key: 'id' },
-        },
-
-        date_Vote: {
-            type: DataTypes.DATE,
-            allowNull: false,
-        }
-        ,
+VoteParticipation.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
     },
-
-    {sequelize,
-        tableName: 'Vote_participations',
-        modelName: 'Vote_Participation',
-    }
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: "users", key: "id" },
+      field: "user_id",  // ou 'user_id' si tu veux snake_case côté DB (à adapter)
+    },
+    participation_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: "participations", key: "id" },
+      field: "participation_id",
+    },
+    date_vote: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      field: "date_vote",
+    },
+  },
+  {
+    sequelize,
+    tableName: "participation_votes",
+    modelName: "VoteParticipation",
+    underscored: true, // active la conversion camelCase <-> snake_case automatique
+  }
 );
 
-export default VoteParticipation; 
+export default VoteParticipation;
