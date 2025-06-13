@@ -2,12 +2,14 @@ import express from 'express';
 import sequelize from './configs/sequelize'; // ✅ ton fichier de config Sequelize
 import dotenv from 'dotenv';
 import cors from 'cors';
+import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // on initialise CORS
+app.use(GamesRoutes)
 app.use(cors({
 
   //Origin lui donnée le site autorisés
