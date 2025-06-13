@@ -3,7 +3,7 @@ export type GameAttributes = {
     name:string;
     slug: string;
     synopsis: string;
-    releaseDate: Date;
+    release_date: Date;
     editor: string;
     developper: string;
 };
