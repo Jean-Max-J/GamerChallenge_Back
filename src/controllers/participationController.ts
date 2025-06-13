@@ -24,9 +24,9 @@ export const getAllParticipations = async (_req: Request, res: Response) => {
   try {
     const participations = await Participation.findAll({
       include: [
-        { model: User, as: "submitter" },
-        { model: Challenge, as: "challenge" },
-        { model: VoteParticipation, as: "votes" },
+        { model: User },
+        { model: Challenge },
+        { model: VoteParticipation },
       ],
     });
 

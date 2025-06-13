@@ -6,7 +6,7 @@ import {
 
 const router = Router();
 
-router.post("/", createParticipation);
-router.get("/", getAllParticipations);
+router.post("/participation/create", createParticipation);
+router.get("/participations", getAllParticipations);
 
 export default router;

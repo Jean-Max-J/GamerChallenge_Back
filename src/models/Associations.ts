@@ -56,7 +56,6 @@ Game.belongsToMany(Platform, {
   through: "game_platforms",
   foreignKey: 'game_id',
   otherKey: 'platform_id',
-  as: 'platforms',
 });
 Platform.belongsToMany(Game, {
   through: "game_platforms",

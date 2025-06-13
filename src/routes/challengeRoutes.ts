@@ -9,10 +9,10 @@ import {
 
 const routerChallenges = Router();
 
-routerChallenges.post("/", createChallenge);
+routerChallenges.post("/challenges/create", createChallenge);
 routerChallenges.get("/challenges", getAllChallenges);
-routerChallenges.get("/:id", getChallengeById);
-routerChallenges.put("/:id", updateChallenge);
-routerChallenges.delete("/:id", deleteChallenge);
+routerChallenges.get("/challenges/:id", getChallengeById);
+routerChallenges.put("/challenge/:id", updateChallenge);
+routerChallenges.delete("/delete/:id", deleteChallenge);
 
 export default routerChallenges;

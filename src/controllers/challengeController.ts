@@ -44,13 +44,14 @@ export const getAllChallenges = async (_req: Request, res: Response) => {
 
 export const getChallengeById = async (req: Request, res: Response) : Promise<void> => {
 try {
-  const { id } = req.params;
-  const challenge = await Challenge.findByPk(Number(id), {
+  const id  = req.params.id;
+  const challenge = await Challenge.findByPk(id?.toString()
+  , {
     include : [
-      { model: User, as: "creator" },
-      { model: Game, as: "game" },
-      { model: Participation, as: "participations" },
-      { model: VoteChallenge, as: "votes" },
+      { model: User },
+      { model: Game},
+      { model: Participation},
+      { model: VoteChallenge},
     ]
   });
   if(!challenge) {

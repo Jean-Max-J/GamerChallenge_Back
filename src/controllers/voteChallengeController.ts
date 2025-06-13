@@ -21,8 +21,8 @@ export const getAllVotesChallenge = async (_req: Request, res: Response) => {
   try {
     const votes = await VoteChallenge.findAll({
       include: [
-        { model: User, as: "voter" },
-        { model: Challenge, as: "challengeVote" },
+        { model: User},
+        { model: Challenge},
       ],
     });
 
