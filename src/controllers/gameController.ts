@@ -5,12 +5,12 @@ import { GameAttributes } from '@/@types/gameAttributes';
  const GameController = {
    async createGame(req: Request, res: Response):Promise<void> {
     try {
-      const { name, synopsis, releaseDate, editor } = req.body as GameAttributes;
+      const { name, synopsis, release_date, editor } = req.body as GameAttributes;
 
       const game = await Game.create({
         name,
         synopsis,
-        releaseDate,
+        release_date,
         editor,
         id: 0,
         slug: '',
@@ -60,7 +60,7 @@ import { GameAttributes } from '@/@types/gameAttributes';
   async updateGame(req: Request, res: Response):Promise<void> {
     try {
       const gameId = parseInt(req.params.id ?? '');
-      const { name, synopsis, releaseDate, editor, developper } = req.body as GameAttributes;
+      const { name, synopsis, release_date, editor, developper } = req.body as GameAttributes;
 
       const game = await Game.findByPk(gameId);
 
@@ -71,7 +71,7 @@ import { GameAttributes } from '@/@types/gameAttributes';
 
       game.name = name;
       game.synopsis = synopsis;
-      game.releaseDate = releaseDate;
+      game.release_date = release_date;
       game.editor = editor;
       game.developper = developper;
 

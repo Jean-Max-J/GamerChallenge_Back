@@ -6,8 +6,9 @@ export class Participation
   extends Model<ParticipationAttributes>
   implements ParticipationAttributes
 {
+
   public id!: number;
-  public videoUrl!: string;
+  public video_url!: string;
   public description!: string;
   public dateSubmit!: Date;
   public user_id!: number;
@@ -25,7 +26,7 @@ Participation.init(
       autoIncrement: true,
       allowNull: false,
     },
-    videoUrl: {
+    video_url: {
       type: DataTypes.STRING,
       allowNull: false,
     },

@@ -5,12 +5,12 @@ import { ParticipationAttributes } from "@/@types/participationAttributes";
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response) => {
   try {
-    const { videoUrl, userId, challengeId } = req.body;
+    const { video_url, user_id, challenge_id } = req.body;
 
     const participation = await Participation.create({
-      videoUrl,
-      userId,
-      challengeId,
+      video_url,
+      user_id,
+      challenge_id,
     }as ParticipationAttributes);
 
     res.status(201).json(participation);
