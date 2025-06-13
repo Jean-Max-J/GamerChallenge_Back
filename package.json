@@ -7,7 +7,8 @@
     "lint": "eslint \"src/**/*.{js,ts,tsx}\"",
     "dev": "tsx src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "migrate": "tsx src/database/migrations/migration.ts"
+    "migrate": "tsx src/database/migrations/migration.ts",
+    "seed": "tsx src/database/seeders/data.ts"
   },
   "keywords": [],
   "author": "",
