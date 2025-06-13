@@ -16,7 +16,7 @@ implements GameAttributes {
     public name: string = '';
     public slug: string = '';
     public synopsis: string ='' ;
-    public releaseDate: Date = new Date;
+    public release_date: Date = new Date;
     public editor: string = '';
     public developper: string = '';
 
@@ -45,7 +45,7 @@ Game.init (
             type: DataTypes.STRING,
             allowNull: true
         },
-        releaseDate: {
+        release_date: {
             type: DataTypes.DATE,
             allowNull: false,
         },

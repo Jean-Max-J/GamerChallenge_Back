@@ -1,6 +1,7 @@
 import express from 'express';
 import sequelize from './configs/sequelize'; // ✅ ton fichier de config Sequelize
 import dotenv from 'dotenv';
+import routerChallenges from './routes/challengeRoutes';
 
 dotenv.config();
 
@@ -10,7 +11,7 @@ const PORT = process.env.PORT || 3000;
 app.get('/', (_, res) => {
   res.send('Test');
 });
-
+app.use(routerChallenges)
 app.listen(Number(PORT), async () => {
   try {
     await sequelize.authenticate(); // test de la connexion

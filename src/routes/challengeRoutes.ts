@@ -7,12 +7,12 @@ import {
   deleteChallenge,
 } from "../controllers/challengeController";
 
-const router = Router();
+const routerChallenges = Router();
 
-router.post("/", createChallenge);
-router.get("/", getAllChallenges);
-router.get("/:id", getChallengeById);
-router.put("/:id", updateChallenge);
-router.delete("/:id", deleteChallenge);
+routerChallenges.post("/", createChallenge);
+routerChallenges.get("/challenges", getAllChallenges);
+routerChallenges.get("/:id", getChallengeById);
+routerChallenges.put("/:id", updateChallenge);
+routerChallenges.delete("/:id", deleteChallenge);
 
-export default router;
+export default routerChallenges;

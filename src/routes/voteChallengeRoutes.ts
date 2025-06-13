@@ -6,7 +6,7 @@ import {
 
 const router = Router();
 
-router.post("/", voteChallenge);
-router.get("/", getAllVotesChallenge);
+router.post("/voteChallenge", voteChallenge);
+router.get("/getvoteChallenge", getAllVotesChallenge);
 
 export default router;

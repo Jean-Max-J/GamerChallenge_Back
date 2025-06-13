@@ -53,13 +53,13 @@ Challenge.belongsTo(Game, { foreignKey: 'gameId', as: 'game' });
 // === Relation N-N : Jeu <-> Genre via GameGenre ===
 // Un jeu peut avoir plusieurs genres et un genre plusieurs jeux
 Game.belongsToMany(Genre, {
-  through: "game_genre",
+  through: "game_genres",
   foreignKey: 'gameId',    // clé du jeu dans la table pivot
   otherKey: 'genreId',     // clé du genre dans la table pivot
   as: 'genres',
 });
 Genre.belongsToMany(Game, {
-  through: "game_genre",
+  through: "game_genres",
   foreignKey: 'genreId',
   otherKey: 'gameId',
   as: 'games',

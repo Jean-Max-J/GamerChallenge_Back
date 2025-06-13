@@ -11,10 +11,10 @@ extends Model<UserAttributes>
 implements UserAttributes {
     public id: number = 0;
     public pseudo: string = '';
-    public firtsname: string = '';
+    public firstname: string = '';
     public lastname: string = '';
     public email: string = '';
-    public isVerified: boolean = false;
+    public is_verified: boolean = false;
     public password: string = '';
     public registration: Date = new Date; 
 }
@@ -30,7 +30,7 @@ User.init (
             type: DataTypes.STRING,
             allowNull: false,
         },
-        firtsname: {
+        firstname: {
             type: DataTypes.STRING,
             allowNull: false,
         },
@@ -46,19 +46,14 @@ User.init (
                 isEmail: true,
             },
         },
-        isVerified: {
+        is_verified: {
             type: DataTypes.BOOLEAN,
             allowNull: false,
         },
         password: {
             type: DataTypes.STRING,
             allowNull: false
-        },
-        registration: {
-            type: DataTypes.DATE,
-            defaultValue: DataTypes.NOW, // date d'aujourd'hui par défaut
-            allowNull: false,
-        },
+        }
     },
 
     {sequelize,
