@@ -1,6 +1,9 @@
 import { Request, Response } from 'express';
 import Game from '../models/Game';
 import { GameAttributes } from '@/@types/gameAttributes';
+import Genre from '../models/Genre';
+import Platform from '../models/Platform';
+import Challenge from '../models/Challenge';
 
  const GameController = {
    async createGame(req: Request, res: Response):Promise<void> {
@@ -28,7 +31,13 @@ import { GameAttributes } from '@/@types/gameAttributes';
 
   async getAllGames(_req: Request, res: Response): Promise<void> {
     try {
-      const games = await Game.findAll();
+      const games = await Game.findAll({
+        include:[
+          {model:Genre, through:{attributes:[]}},
+          {model:Platform, through:{attributes:[]}},
+          {model:Challenge}
+        ]
+      });
        res.status(200).json(games);
        return
     } catch (err: any) {
@@ -41,7 +50,13 @@ import { GameAttributes } from '@/@types/gameAttributes';
   async getGameBySlug(req: Request, res: Response):Promise<void> {
     try {
       const gameSlug = req.params.slug;
-      const game = await Game.findOne({ where: { slug: gameSlug } });
+      const game = await Game.findOne({ 
+        where: { slug: gameSlug },
+        include: [
+          { model: Genre, through: { attributes: [] } },
+          { model: Platform, through: { attributes: [] } },
+          { model: Challenge }]
+    });
 
       if (!game) {
          res.status(404).json({ message: "Jeu non trouvé" });
@@ -110,23 +125,5 @@ import { GameAttributes } from '@/@types/gameAttributes';
 };
 
 export {GameController};
-// export function getAllGames(arg0: string, getAllGames: any) {
-//     throw new Error('Function not implemented.');
-// }
 
-// export function getGameBySlug(arg0: string, getGameBySlug: any) {
-//     throw new Error('Function not implemented.');
-// }
-
-// export function createGame(arg0: string, createGame: any) {
-//     throw new Error('Function not implemented.');
-// }
-
-// export function updateGame(arg0: string, updateGame: any) {
-//     throw new Error('Function not implemented.');
-// }
-
-// export function deleteGame(arg0: string, deleteGame: any) {
-//     throw new Error('Function not implemented.');
-// }
 
