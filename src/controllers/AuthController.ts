@@ -3,13 +3,13 @@ import { Request, Response } from 'express';
 // Pour hasher et sécuriser le mdp
 import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
-import User from '@/models/User';  
+import User from '../models/User';  
 // Je recup la clé secrete et la string dit à ts que c'est pas undefined
 const jwtSecretKey = process.env.JWT_SECRET_KEY as string;
 
 
 // ** Créer un compte
-export async function signUp(req: Request, res: Response) {
+export async function signUp(req: Request, res: Response): Promise<void> {
   try {
     // Forcer ts à considèrer req.body comme un objet contenant ces champs
     const { username, firstname, lastname, email, password } = req.body as {
@@ -44,16 +44,18 @@ export async function signUp(req: Request, res: Response) {
     const UserData = user.toJSON();
     delete (UserData as any).password;
 
-    return res.status(201).json({ token, user: UserData });
+    res.status(201).json({ token, user: UserData });
+    return 
   } catch (err: any) {
     console.error(err);
     // Erreur si la création ne se fait pas
-    return res.status(400).json({ message: err.message });
+    res.status(400).json({ message: err.message });
+    return 
   }
 }
 
 // ** Se connecter
-export async function login(req: Request, res: Response) {
+export async function login(req: Request, res: Response): Promise<void> {
   try {
     // la requete contiendra ces champs
     const { email, password } = req.body as {
@@ -65,13 +67,15 @@ export async function login(req: Request, res: Response) {
     const user = await User.findOne({ where: { email } });
     if (!user) {
         // On reste vague dans le message pour éviter des tentatives frauduleuses
-      return res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
+      res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
+      return 
     }
 
     // On vérifie que le mdp correspond bien au hash sinon message erreur
     const valid = await argon2.verify(user.password, password);
     if (!valid) {
-      return res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
+     res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
+     return 
     }
 
     
@@ -82,9 +86,11 @@ export async function login(req: Request, res: Response) {
     const UserData = user.toJSON();
     delete (UserData as any).password;
 
-    return res.json({ token, user: UserData });
+    res.json({ token, user: UserData });
+    return 
   } catch (err: any) {
     console.error(err);
-    return res.status(500).json({ message: 'Erreur serveur' });
+    res.status(500).json({ message: 'Erreur serveur' });
+    return 
   }
 }

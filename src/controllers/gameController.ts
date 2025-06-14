@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import Game from '../models/Game';
-import { GameAttributes } from '@/@types/gameAttributes';
+import { GameAttributes } from '../@types/gameAttributes';
 import Genre from '../models/Genre';
 import Platform from '../models/Platform';
 import Challenge from '../models/Challenge';

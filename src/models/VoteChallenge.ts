@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-import { VoteChallengeAttributes } from "@/@types/voteChallengeAttributes";
+import { VoteChallengeAttributes } from "../@types/voteChallengeAttributes";
 
 export class VoteChallenge
   extends Model<VoteChallengeAttributes>

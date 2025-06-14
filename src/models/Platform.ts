@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-import { PlatformAttributes } from "@/@types/platformAttributes";
+import { PlatformAttributes } from "../@types/platformAttributes";
 
 export class Platform
   extends Model<PlatformAttributes>

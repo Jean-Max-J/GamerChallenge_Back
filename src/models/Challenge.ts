@@ -2,7 +2,7 @@ import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
 
 // Attributs TypeScript du modèle
-import { ChallengeAttributes } from "@/@types/challengeAttributes";
+import { ChallengeAttributes } from "../@types/challengeAttributes";
 
 export class Challenge
   extends Model<ChallengeAttributes>

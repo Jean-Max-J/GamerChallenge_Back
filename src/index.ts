@@ -4,13 +4,17 @@ import dotenv from 'dotenv';
 import routerChallenges from './routes/challengeRoutes';
 import cors from 'cors';
 import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
+import authRoutes from './routes/authRoutes';
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// on initialise CORS
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// on initialise CORS
 app.use(cors({
   //Origin lui donnée le site autorisés
   // à accéder à l'API
@@ -22,6 +26,7 @@ app.use(cors({
   credentials: true,
 }));
 
+app.use(authRoutes)
 app.use(routerChallenges)
 app.use(GamesRoutes)
 

@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-import { GameAttributes } from "@/@types/gameAttributes";
+import { GameAttributes } from "../@types/gameAttributes";
 
 export class Game
   extends Model<GameAttributes>

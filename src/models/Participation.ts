@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-import { ParticipationAttributes } from "@/@types/participationAttributes";
+import { ParticipationAttributes } from "../@types/participationAttributes";
 
 export class Participation
   extends Model<ParticipationAttributes>

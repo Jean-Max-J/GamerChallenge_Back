@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-import { GenreAttributes } from "@/@types/genreAttributes";
+import { GenreAttributes } from "../@types/genreAttributes";
 
 export class Genre
   extends Model<GenreAttributes>

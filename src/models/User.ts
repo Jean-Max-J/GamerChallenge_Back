@@ -1,6 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
-import { UserAttributes } from "@/@types/userAttributes";
+import { UserAttributes } from "../@types/userAttributes";
 
 export class User
   extends Model<UserAttributes>
