@@ -94,7 +94,7 @@ async function seed() {
       {
         name: 'Super Mario Odyssey',
         slug: 'super-mario-odyssey',
-        synopsis: 'Mario embarks on a massive, globe-trotting 3D adventure and uses his incredible new abilities to collect Moons so he can power up his airship, the Odyssey.',
+        synopsis: 'Mario part pour une grande aventure en 3D à travers le monde et utilise ses incroyables nouvelles capacités pour collecter des lunes et alimenter son vaisseau, l\'Odyssey.',
         release_date: new Date('2017-10-27'),
         editor: 'Nintendo',
         developper: 'Nintendo EPD',
@@ -105,7 +105,7 @@ async function seed() {
       {
         name: 'The Legend of Zelda: Breath of the Wild',
         slug: 'zelda-breath-of-the-wild',
-        synopsis: 'Step into a world of discovery, exploration and adventure in this open-air adventure for Nintendo Switch and Wii U.',
+        synopsis: 'Plongez dans un monde de découvertes, d’exploration et d’aventure dans cette épopée en monde ouvert sur Nintendo Switch et Wii U.',
         release_date: new Date('2017-03-03'),
         editor: 'Nintendo',
         developper: 'Nintendo EPD',
@@ -116,7 +116,7 @@ async function seed() {
       {
         name: 'Elden Ring',
         slug: 'elden-ring',
-        synopsis: 'Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.',
+        synopsis: 'Levez-vous, Sans-éclat, et laissez-vous guider par la grâce pour brandir le pouvoir de l’Elden Ring et devenir Seigneur de l’Elden dans l’Entre-terre.',
         release_date: new Date('2022-02-25'),
         editor: 'Bandai Namco Entertainment',
         developper: 'FromSoftware',
@@ -127,7 +127,7 @@ async function seed() {
       {
         name: 'Cyberpunk 2077',
         slug: 'cyberpunk-2077',
-        synopsis: 'An open-world, action-adventure story set in Night City, a megalopolis obsessed with power, glamour and body modification.',
+        synopsis: 'Une aventure en monde ouvert, pleine d’action, dans Night City, une mégalopole obsédée par le pouvoir, le glamour et les modifications corporelles.',
         release_date: new Date('2020-12-10'),
         editor: 'CD Projekt',
         developper: 'CD Projekt RED',
@@ -138,7 +138,7 @@ async function seed() {
       {
         name: 'Among Us',
         slug: 'among-us',
-        synopsis: 'Play online or over local WiFi with 4-15 players as you attempt to prep your spaceship for departure.',
+        synopsis: 'Jouez en ligne ou en réseau local avec 4 à 15 joueurs pour tenter de préparer votre vaisseau spatial au décollage.',
         release_date: new Date('2018-06-15'),
         editor: 'InnerSloth',
         developper: 'InnerSloth',
@@ -149,7 +149,7 @@ async function seed() {
       {
         name: 'Hollow Knight',
         slug: 'hollow-knight',
-        synopsis: 'Forge your own path in Hollow Knight! An epic action adventure through a vast ruined kingdom of insects and heroes.',
+        synopsis: 'Tracez votre propre chemin dans Hollow Knight ! Une aventure épique à travers un vaste royaume en ruines peuplé d’insectes et de héros.',
         release_date: new Date('2017-02-24'),
         editor: 'Team Cherry',
         developper: 'Team Cherry',
@@ -160,7 +160,7 @@ async function seed() {
       {
         name: 'Fall Guys',
         slug: 'fall-guys',
-        synopsis: 'Fall Guys is a massively multiplayer party game with up to 60 players online in a free-for-all struggle.',
+        synopsis: 'Fall Guys est un jeu multijoueur festif réunissant jusqu’à 60 joueurs dans une course chaotique tous contre tous.',
         release_date: new Date('2020-08-04'),
         editor: 'Devolver Digital',
         developper: 'Mediatonic',
@@ -171,7 +171,7 @@ async function seed() {
       {
         name: 'Hades',
         slug: 'hades',
-        synopsis: 'Defy the god of death as you hack and slash out of the Underworld in this rogue-like dungeon crawler.',
+        synopsis: 'Défiez le dieu de la mort en vous frayant un chemin hors des Enfers dans ce dungeon crawler rogue-like.',
         release_date: new Date('2020-09-17'),
         editor: 'Supergiant Games',
         developper: 'Supergiant Games',
@@ -179,8 +179,8 @@ async function seed() {
         created_at: now,
         updated_at: now,
       },
-    
     ]);
+    
 
     // GENRES (12 genres au lieu de 3)
     await queryInterface.bulkInsert('genres', [
