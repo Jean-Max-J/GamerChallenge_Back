@@ -6,13 +6,13 @@ export class VoteChallenge
   extends Model<VoteChallengeAttributes>
   implements VoteChallengeAttributes
 {
-  public id!: number;
-  public user_id!: number;
-  public challenge_id!: number;
-  public dateVote!: Date;
+  declare public id: number;
+  declare public user_id: number;
+  declare public challenge_id: number;
+  declare public dateVote: Date;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
 
 VoteChallenge.init(

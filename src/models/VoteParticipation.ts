@@ -6,10 +6,10 @@ export class VoteParticipation
   extends Model<VoteParticipationAttributes>
   implements VoteParticipationAttributes
 {
-  public id!: number;
-  public user_id!: number;
-  public participation_id!: number;
-  public date_vote!: Date;
+  declare public id: number;
+  declare public user_id: number;
+  declare public participation_id: number;
+  declare public date_vote: Date;
 }
 
 VoteParticipation.init(

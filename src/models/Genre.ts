@@ -6,11 +6,11 @@ export class Genre
   extends Model<GenreAttributes>
   implements GenreAttributes
 {
-  public id!: number;
-  public name!: string;
+  declare public id: number;
+  declare public name: string;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
 
 Genre.init(

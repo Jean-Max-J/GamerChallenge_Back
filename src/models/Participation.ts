@@ -7,15 +7,15 @@ export class Participation
   implements ParticipationAttributes
 {
 
-  public id!: number;
-  public video_url!: string;
-  public description!: string;
-  public dateSubmit!: Date;
-  public user_id!: number;
-  public challenge_id!: number;
+  declare public id: number;
+  declare public video_url: string;
+  declare public description: string;
+  declare public dateSubmit: Date;
+  declare public user_id: number;
+  declare public challenge_id: number;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
 
 Participation.init(
