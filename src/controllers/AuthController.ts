@@ -31,8 +31,7 @@ export async function signUp(req: Request, res: Response): Promise<void> {
         email,
         password: hashed, // le mdp sera remplacé par le hash généré par argon2
         is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
-        created_at: new Date(),
-        id: 0 // sera ajouté par sequlize
+        created_at: new Date()
     });
 
     // Token avec l'id, signé et valabe 1h 
