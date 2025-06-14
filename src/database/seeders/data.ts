@@ -8,9 +8,9 @@ async function seed() {
     // USERS (8 utilisateurs au lieu de 2)
     await queryInterface.bulkInsert('users', [
       {
-        username: 'alice',
-        firstname: 'Alice',
-        lastname: 'Dupont',
+        username: 'Ragum',
+        firstname: 'Nicolas',
+        lastname: 'Hér',
         email: 'alice@example.com',
         is_verified: true,
         password: 'hashedPwd1',
@@ -18,9 +18,9 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'bob',
-        firstname: 'Bob',
-        lastname: 'Martin',
+        username: 'BicheVNR',
+        firstname: 'Biche',
+        lastname: 'VNR',
         email: 'bob@example.com',
         is_verified: false,
         password: 'hashedPwd2',
@@ -28,9 +28,9 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'charlie',
-        firstname: 'Charlie',
-        lastname: 'Rousseau',
+        username: 'BadHass',
+        firstname: 'Bad',
+        lastname: 'Hass',
         email: 'charlie@example.com',
         is_verified: true,
         password: 'hashedPwd3',
@@ -38,9 +38,9 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'diana',
-        firstname: 'Diana',
-        lastname: 'Lambert',
+        username: 'Le JM',
+        firstname: 'Jean-Max',
+        lastname: 'Z',
         email: 'diana@example.com',
         is_verified: true,
         password: 'hashedPwd4',
@@ -48,9 +48,9 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'ethan',
-        firstname: 'Ethan',
-        lastname: 'Moreau',
+        username: 'MartinMatin',
+        firstname: 'Martin',
+        lastname: 'Flo',
         email: 'ethan@example.com',
         is_verified: false,
         password: 'hashedPwd5',
@@ -58,7 +58,7 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'fiona',
+        username: 'NonoLeRobot',
         firstname: 'Fiona',
         lastname: 'Bernard',
         email: 'fiona@example.com',
@@ -68,7 +68,7 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'gabriel',
+        username: 'xXx_D4rk_S4suk3_xXx',
         firstname: 'Gabriel',
         lastname: 'Petit',
         email: 'gabriel@example.com',
@@ -78,7 +78,7 @@ async function seed() {
         updated_at: now,
       },
       {
-        username: 'helena',
+        username: 'TitouanDu42',
         firstname: 'Helena',
         lastname: 'Roux',
         email: 'helena@example.com',

@@ -4,6 +4,7 @@ import { GameAttributes } from '@/@types/gameAttributes';
 import Genre from '../models/Genre';
 import Platform from '../models/Platform';
 import Challenge from '../models/Challenge';
+import { Participation, User, VoteChallenge } from '../models/Associations';
 
  const GameController = {
    async createGame(req: Request, res: Response):Promise<void> {
@@ -56,7 +57,7 @@ import Challenge from '../models/Challenge';
         include: [
           { model: Genre, through: { attributes: [] } },
           { model: Platform, through: { attributes: [] } },
-          { model: Challenge }]
+          { model: Challenge,  include: [{ model: User }, { model: Participation }, {model: VoteChallenge }] }]
     });
 
       if (!game) {
