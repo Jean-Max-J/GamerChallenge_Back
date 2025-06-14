@@ -6,17 +6,17 @@ export class User
   extends Model<UserAttributes>
   implements UserAttributes
 {
-  public id!: number;
-  public username!: string;
-  public firstname!: string;
-  public lastname!: string;
-  public email!: string;
-  public is_verified!: boolean;
-  public password!: string;
-  public registration!: Date;
+  declare public id: number;
+  declare public username: string;
+  declare public firstname: string;
+  declare public lastname: string;
+  declare public email: string;
+  declare public is_verified: boolean;
+  declare public password: string;
+  declare public registration: Date;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
 
 User.init(

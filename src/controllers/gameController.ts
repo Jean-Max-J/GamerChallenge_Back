@@ -14,7 +14,8 @@ import { GameAttributes } from '@/@types/gameAttributes';
         editor,
         id: 0,
         slug: '',
-        developper: ''
+        developper: '',
+        game_cover: ''
       });
 
        res.status(201).json({ message: 'Jeu créé', game });
@@ -110,23 +111,5 @@ import { GameAttributes } from '@/@types/gameAttributes';
 };
 
 export {GameController};
-// export function getAllGames(arg0: string, getAllGames: any) {
-//     throw new Error('Function not implemented.');
-// }
 
-// export function getGameBySlug(arg0: string, getGameBySlug: any) {
-//     throw new Error('Function not implemented.');
-// }
-
-// export function createGame(arg0: string, createGame: any) {
-//     throw new Error('Function not implemented.');
-// }
-
-// export function updateGame(arg0: string, updateGame: any) {
-//     throw new Error('Function not implemented.');
-// }
-
-// export function deleteGame(arg0: string, deleteGame: any) {
-//     throw new Error('Function not implemented.');
-// }
 

@@ -6,16 +6,18 @@ export class Game
   extends Model<GameAttributes>
   implements GameAttributes
 {
-  public id!: number;
-  public name!: string;
-  public slug!: string;
-  public synopsis!: string;
-  public release_date!: Date;
-  public editor!: string;
-  public developper!: string;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare public id: number;
+  declare public name: string;
+  declare public slug: string;
+  declare public synopsis: string;
+  declare public release_date: Date;
+  declare public editor: string;
+  declare public developper: string;
+  declare public game_cover: string;
+  
+  declare public readonly createdAt: Date;
+  declare  public readonly updatedAt: Date;
 }
 
 Game.init(
@@ -52,6 +54,10 @@ Game.init(
       type: DataTypes.STRING,
       allowNull: true,
     },
+    game_cover: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    }
   },
   {
     sequelize,

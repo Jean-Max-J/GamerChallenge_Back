@@ -8,17 +8,20 @@ export class Challenge
   extends Model<ChallengeAttributes>
   implements ChallengeAttributes
 {
-  public id!: number;
-  public title!: string;
-  public slug!: string;
-  public description!: string;
-  public rules!: string;
-  public creationDate!: Date;
-  public user_id!: number;
-  public game_id!: number;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  //declare pour indiqué a typescript que les proprieté existent déjà
+  declare public id: number;
+  declare public title: string;
+  declare public slug: string;
+  declare public description: string;
+  declare public rules: string;
+  declare public creationDate: Date;
+  declare public user_id: number;
+  declare public game_id: number;
+
+  // si tu utilises timestamps
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
 
 // Définition du modèle Sequelize
