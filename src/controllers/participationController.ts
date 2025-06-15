@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { Participation, User, Challenge, VoteParticipation } from "../models/Associations";
-import { ParticipationAttributes } from "@/@types/participationAttributes";
+import { ParticipationAttributes } from "../@types/participationAttributes";
 
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response) => {
