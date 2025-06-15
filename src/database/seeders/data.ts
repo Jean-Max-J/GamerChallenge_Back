@@ -602,25 +602,18 @@ async function seed() {
       { user_id: 4, challenge_id: 1, date_vote: new Date('2025-06-10'), created_at: now, updated_at: now },
       { user_id: 1, challenge_id: 2, date_vote: new Date('2025-06-11'), created_at: now, updated_at: now },
       { user_id: 3, challenge_id: 2, date_vote: new Date('2025-06-10'), created_at: now, updated_at: now },
-      { user_id: 5, challenge_id: 2, date_vote: new Date('2025-06-10'), created_at: now, updated_at: now },
-      { user_id: 1, challenge_id: 3, date_vote: new Date('2025-06-09'), created_at: now, updated_at: now },
       { user_id: 2, challenge_id: 3, date_vote: new Date('2025-06-09'), created_at: now, updated_at: now },
       { user_id: 6, challenge_id: 3, date_vote: new Date('2025-06-08'), created_at: now, updated_at: now },
       { user_id: 1, challenge_id: 4, date_vote: new Date('2025-06-08'), created_at: now, updated_at: now },
-      { user_id: 3, challenge_id: 4, date_vote: new Date('2025-06-08'), created_at: now, updated_at: now },
-      { user_id: 7, challenge_id: 4, date_vote: new Date('2025-06-07'), created_at: now, updated_at: now },
       { user_id: 2, challenge_id: 5, date_vote: new Date('2025-06-07'), created_at: now, updated_at: now },
-      { user_id: 4, challenge_id: 5, date_vote: new Date('2025-06-07'), created_at: now, updated_at: now },
       { user_id: 8, challenge_id: 5, date_vote: new Date('2025-06-06'), created_at: now, updated_at: now },
       { user_id: 1, challenge_id: 6, date_vote: new Date('2025-06-06'), created_at: now, updated_at: now },
       { user_id: 3, challenge_id: 6, date_vote: new Date('2025-06-06'), created_at: now, updated_at: now },
       { user_id: 5, challenge_id: 6, date_vote: new Date('2025-06-05'), created_at: now, updated_at: now },
       { user_id: 2, challenge_id: 7, date_vote: new Date('2025-06-05'), created_at: now, updated_at: now },
-      { user_id: 4, challenge_id: 7, date_vote: new Date('2025-06-05'), created_at: now, updated_at: now },
-      { user_id: 6, challenge_id: 7, date_vote: new Date('2025-06-04'), created_at: now, updated_at: now },
-      { user_id: 3, challenge_id: 8, date_vote: new Date('2025-06-04'), created_at: now, updated_at: now },
       { user_id: 5, challenge_id: 8, date_vote: new Date('2025-06-04'), created_at: now, updated_at: now },
       { user_id: 7, challenge_id: 8, date_vote: new Date('2025-06-03'), created_at: now, updated_at: now },
+
     ]);
 
     // PARTICIPATION_VOTES (32 votes au lieu de 2)

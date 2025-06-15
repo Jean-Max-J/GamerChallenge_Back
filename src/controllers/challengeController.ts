@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { Challenge, User, Game, Participation, VoteChallenge } from "../models/Associations";
+import { Challenge, User, Game, Participation, VoteChallenge, VoteParticipation } from "../models/Associations";
 
 
 
@@ -31,7 +31,7 @@ export const getAllChallenges = async (_req: Request, res: Response) => {
       include : [
         {model: User , attributes:["id","username"]},
         {model: Game },
-        {model: Participation },
+        {model: Participation, include: [{model: VoteParticipation}] },
         {model: VoteChallenge },
       ]
     });
@@ -50,7 +50,7 @@ try {
     include : [
       { model: User },
       { model: Game},
-      { model: Participation},
+      { model: Participation, include: [{model: VoteParticipation}, {model: User}]},
       { model: VoteChallenge},
     ]
   });
