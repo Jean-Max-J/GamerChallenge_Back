@@ -1,10 +1,12 @@
 export type UserAttributes = {
-    id: number;
-    pseudo:string;
+    id?: number;
+    username:string;
     firstname: string;
     lastname: string;
+    avatar: string;
     email: string;
-    isVerified: boolean;
+    is_verified: boolean;
     password: string;
-    registration: Date;
+    created_at?: Date;
+    updated_at?: Date;
 };

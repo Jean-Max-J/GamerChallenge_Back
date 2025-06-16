@@ -1,68 +1,70 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
+import { GameAttributes } from "../@types/gameAttributes";
 
-// les attributs
-import { GameAttributes } from "@/@types/gameAttributes";
-
-// Tous les champs sont obligatoires
-
-
-// classe du model
 export class Game
-extends Model<GameAttributes>
-// implements = la classe liste toutes les propriétes.
-implements GameAttributes {
-    public id : number = 0;
-    public name: string = '';
-    public slug: string = '';
-    public synopsis: string ='' ;
-    public releaseDate: Date = new Date;
-    public editor: string = '';
-    public developper: string = '';
+  extends Model<GameAttributes>
+  implements GameAttributes
+{
 
-  // je précise les types pour chaque champ
- 
+  declare public id: number;
+  declare public name: string;
+  declare public slug: string;
+  declare public synopsis: string;
+  declare public release_date: Date;
+  declare public editor: string;
+  declare public developper: string;
+  declare public game_cover: string;
+  
+  declare public readonly createdAt: Date;
+  declare  public readonly updatedAt: Date;
 }
-// Je défini les colonnes & options du model
-Game.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
-        name: {
-            type: DataTypes.STRING,
-            unique: true,
-            allowNull: false,
-        },
-        slug: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        synopsis: {
-            type: DataTypes.STRING,
-            allowNull: true
-        },
-        releaseDate: {
-            type: DataTypes.DATE,
-            allowNull: false,
-        },
-        editor: {
-            type: DataTypes.STRING,
-            allowNull: true,
-        },
-        developper: {
-            type: DataTypes.STRING,
-            allowNull: true,
-        },
-    },
 
-    {sequelize,
-        tableName: 'games',
-        modelName: 'Game',
+Game.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    name: {
+      type: DataTypes.STRING,
+      unique: true,
+      allowNull: false,
+    },
+    slug: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    synopsis: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    release_date: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      field: 'release_date',
+    },
+    editor: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    developper: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    game_cover: {
+      type: DataTypes.STRING,
+      allowNull: true,
     }
+  },
+  {
+    sequelize,
+    tableName: 'games',
+    modelName: 'Game',
+    underscored: true
+  }
 );
 
-export default Game; 
+export default Game;

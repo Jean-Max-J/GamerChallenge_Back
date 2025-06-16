@@ -1,41 +1,38 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
+import { PlatformAttributes } from "../@types/platformAttributes";
 
-// les attributs
-import { PlatformAttributes } from "@/@types/platformAttributes";
-
-// Tous les champs sont obligatoires
-
-
-// classe du model
 export class Platform
-extends Model<PlatformAttributes>
-// implements = la classe liste toutes les propriétes.
-implements PlatformAttributes {
-    public id : number = 0;
-    public name: string = '';
+  extends Model<PlatformAttributes>
+  implements PlatformAttributes
+{
+  declare public id: number;
+  declare public name: string;
 
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
-// Je défini les colonnes & options du model
-Platform.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
-        name: {
-            type: DataTypes.STRING,
-            unique: true,
-            allowNull: false,
-        },
-    },
 
-    {sequelize,
-        tableName: 'platforms',
-        modelName: 'Platform',
-    }
+Platform.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    name: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
+  },
+  {
+    sequelize,
+    tableName: 'platforms',
+    modelName: 'Platform',
+    underscored: true, // gère created_at et updated_at automatiquement
+  }
 );
 
-export default Platform; 
+export default Platform;

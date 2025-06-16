@@ -1,41 +1,38 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
+import { GenreAttributes } from "../@types/genreAttributes";
 
-// les attributs
-import { GenreAttributes } from "@/@types/genreAttributes";
-
-// Tous les champs sont obligatoires
-;
-
-// classe du model
 export class Genre
-extends Model<GenreAttributes>
-// implements = la classe liste toutes les propriétes.
-implements GenreAttributes {
-    public id : number = 0;
-    public name: string = '';
+  extends Model<GenreAttributes>
+  implements GenreAttributes
+{
+  declare public id: number;
+  declare public name: string;
 
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
-// Je défini les colonnes & options du model
-Genre.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
-        name: {
-            type: DataTypes.STRING,
-            unique: true,
-            allowNull: false,
-        },
-    },
 
-    {sequelize,
-        tableName: 'genres',
-        modelName: 'Genre',
-    }
+Genre.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    name: {
+      type: DataTypes.STRING,
+      unique: true,
+      allowNull: false,
+    },
+  },
+  {
+    sequelize,
+    tableName: 'genres',
+    modelName: 'Genre',
+    underscored: true, // gère created_at / updated_at automatiquement
+  }
 );
 
-export default Genre; 
+export default Genre;

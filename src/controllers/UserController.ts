@@ -2,8 +2,8 @@
 // aux admins d'avoir la liste des users enregistrés
 
 import { Request, Response } from "express";
-import User from "@/models/User";
-import { logger } from "@/lib/logger";
+import User from "../models/User";
+import { logger } from "../lib/logger";
 
 
 // ===================== Se déconnecter ==========================

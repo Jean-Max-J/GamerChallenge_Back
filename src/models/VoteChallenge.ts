@@ -1,49 +1,51 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
+import { VoteChallengeAttributes } from "../@types/voteChallengeAttributes";
 
-// les attributs
-import { VoteChallengeAttributes } from "@/@types/voteChallengeAttributes";
-
-// Tous les champs sont obligatoires
-
-
-// classe du model
 export class VoteChallenge
-extends Model<VoteChallengeAttributes>
-// implements = la classe liste toutes les propriétes.
-implements VoteChallengeAttributes {
-    public id : number = 0;
-    public userId: number = 0;
-    public challenge_id: number = 0;
-    public date_Vote: Date = new Date;
+  extends Model<VoteChallengeAttributes>
+  implements VoteChallengeAttributes
+{
+  declare public id: number;
+  declare public user_id: number;
+  declare public challenge_id: number;
+  declare public dateVote: Date;
 
-  // je précise les types pour chaque champ
- 
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
-// Je défini les colonnes & options du model
-VoteChallenge.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
-        userId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'users', key: 'id' },
-        },
-        date_Vote: {
-            type: DataTypes.DATE,
-            allowNull: false,
-        },
-    },
 
-    {sequelize,
-        tableName: 'Vote_challenges',
-        modelName: 'VoteChallenge',
-    }
+VoteChallenge.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: "users", key: "id" },
+    },
+    challenge_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: "challenges", key: "id" },
+      field: "challenge_id", // correspondance avec la BDD
+    },
+    dateVote: {
+      type: DataTypes.DATE,
+      allowNull: false,
+      field: "date_vote",
+    },
+  },
+  {
+    sequelize,
+    tableName: "challenge_votes", // correspond à ta seed
+    modelName: "VoteChallenge",
+    underscored: true,
+  }
 );
 
-export default VoteChallenge; 
+export default VoteChallenge;

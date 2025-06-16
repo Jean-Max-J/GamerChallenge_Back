@@ -1,6 +1,6 @@
 export type VoteChallengeAttributes = {
     id: number;
-    userId: number;
-    date_Vote: Date;
-
+    user_id: number;
+    dateVote: Date;
+    challenge_id: number;
 };

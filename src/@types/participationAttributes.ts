@@ -1,8 +1,8 @@
 export type ParticipationAttributes = {
     id: number;
-    videoUrl:string;
+    video_url:string;
     description: string;
     dateSubmit: Date;
-    userId: number;
-    challengeId: number;
+    user_id: number;
+    challenge_id: number;
 };

@@ -1,69 +1,60 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
+import { ParticipationAttributes } from "../@types/participationAttributes";
 
-// les attributs
-import { ParticipationAttributes } from "@/@types/participationAttributes";
-
-// Tous les champs sont obligatoires
-
-
-// classe du model
 export class Participation
-extends Model<ParticipationAttributes>
-// implements = la classe liste toutes les propriétes.
-implements ParticipationAttributes {
+  extends Model<ParticipationAttributes>
+  implements ParticipationAttributes
+{
 
-    public id : number = 0;
-    public videoUrl: string = '';
-    public description: string ='';
-    public dateSubmit: Date = new Date;
-    public userId: number = 0;
-    public challengeId: number = 0;
+  declare public id: number;
+  declare public video_url: string;
+  declare public description: string;
+  declare public dateSubmit: Date;
+  declare public user_id: number;
+  declare public challenge_id: number;
 
-
-  // je précise les types pour chaque champ
- 
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
-// Je défini les colonnes & options du model
-Participation.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
 
-        videoUrl: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-
-        description: {
-            type: DataTypes.STRING,
-            allowNull: true,
-        },
-        dateSubmit: {
-            type: DataTypes.DATE,
-            allowNull: false
-        },
-        userId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'users', key: 'id' },
-        },
-
-        challengeId: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-            references: { model: 'challenges', key: 'id' },
-        },
+Participation.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
     },
-
-    {sequelize,
-        tableName: 'participations',
-        modelName: 'Participation',
-    }
+    video_url: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    description: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    dateSubmit: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: 'users', key: 'id' },
+    },
+    challenge_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      references: { model: 'challenges', key: 'id' },
+    },
+  },
+  {
+    sequelize,
+    tableName: 'participations',
+    modelName: 'Participation',
+    underscored: true, // pour created_at / updated_at
+  }
 );
 
-export default Participation; 
+export default Participation;

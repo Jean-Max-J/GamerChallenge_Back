@@ -7,17 +7,22 @@
     "lint": "eslint \"src/**/*.{js,ts,tsx}\"",
     "dev": "tsx src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "migrate": "tsx src/database/migrations/migration.ts"
+    "migrate": "tsx src/database/migrations/migration.ts",
+    "seed": "tsx src/database/seeders/data.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "cors": "^2.8.5",
     "argon2": "^0.43.0",
+<<<<<<< HEAD
     "axios": "^1.9.0",
     "cookie-parser": "^1.4.7",
     "crypto": "^1.0.1",
+=======
+>>>>>>> 7c2f81724abbcbd41eb6b002b425c199c90c559b
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
@@ -28,8 +33,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",
+<<<<<<< HEAD
     "@types/axios": "^0.9.36",
     "@types/cookie-parser": "^1.4.9",
+=======
+    "@types/cors": "^2.8.19",
+>>>>>>> 7c2f81724abbcbd41eb6b002b425c199c90c559b
     "@types/dotenv": "^6.1.1",
     "@types/express": "^5.0.2",
     "@types/jsonwebtoken": "^9.0.9",

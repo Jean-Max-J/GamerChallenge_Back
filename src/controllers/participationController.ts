@@ -1,0 +1,60 @@
+import { Request, Response } from "express";
+import { Participation, User, Challenge, VoteParticipation, Game } from "../models/Associations";
+import { ParticipationAttributes } from "../@types/participationAttributes";
+
+// Créer une participation
+export const createParticipation = async (req: Request, res: Response) => {
+  try {
+    const { video_url, user_id, challenge_id } = req.body;
+
+    const participation = await Participation.create({
+      video_url,
+      user_id,
+      challenge_id,
+    }as ParticipationAttributes);
+
+    res.status(201).json(participation);
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
+  }
+};
+
+// Liste des participations
+export const getAllParticipations = async (req: Request, res: Response) => {
+    const { limit = 10 } = req.query;
+    const { offset = 0 } = req.query;
+    const { sortField = "id" } = req.query as { sortField: string };
+    const { sortOrder = "DESC" } = req.query;
+  try {
+    const participations = await Participation.findAll({
+      limit: Number(limit),
+      offset: Number(offset),
+      order: [[sortField, sortOrder as "ASC" | "DESC"]],
+      include: [
+        { model: User },
+        { model: Challenge, include: [
+          {model: Game},
+        ] },
+        { model: VoteParticipation },
+      ],
+    });
+
+    res.status(200).json(participations);
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
+  }
+};
+
+export const getParticipationById = async (_req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = _req.params;
+    const participation = await Participation.findByPk(id);
+    if (!participation) {
+      res.status(404).json({ error: "Participation not found" });
+      return;
+    }
+    res.status(200).json(participation);
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
+  }
+};

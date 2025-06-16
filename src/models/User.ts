@@ -1,70 +1,73 @@
-import { DataTypes, Model} from "sequelize";
+import { DataTypes, Model } from "sequelize";
 import sequelize from "../configs/sequelize";
+import { UserAttributes } from "../@types/userAttributes";
 
-import { UserAttributes } from "@/@types/userAttributes";
+export class User
+  extends Model<UserAttributes>
+  implements UserAttributes
+{
+  declare public id: number;
+  declare public username: string;
+  declare public firstname: string;
+  declare public lastname: string;
+  declare public email: string;
+  declare public avatar: string;
+  declare public is_verified: boolean;
+  declare public password: string;
+  declare public registration: Date;
 
-
-
-export class User 
-extends Model<UserAttributes>
-
-implements UserAttributes {
-    public id: number = 0;
-    public pseudo: string = '';
-    public firtsname: string = '';
-    public lastname: string = '';
-    public email: string = '';
-    public isVerified: boolean = false;
-    public password: string = '';
-    public registration: Date = new Date; 
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
-User.init (
-    {
-        id: {
-            type: DataTypes.INTEGER,
-            primaryKey: true,
-            autoIncrement: true,
-            allowNull: false,
-        },
-        pseudo: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        firtsname: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        lastname: {
-            type: DataTypes.STRING,
-            allowNull: false,
-        },
-        email: {
-            type: DataTypes.STRING,
-            allowNull: false,
-            unique: true,
-            validate: {
-                isEmail: true,
-            },
-        },
-        isVerified: {
-            type: DataTypes.BOOLEAN,
-            allowNull: false,
-        },
-        password: {
-            type: DataTypes.STRING,
-            allowNull: false
-        },
-        registration: {
-            type: DataTypes.DATE,
-            defaultValue: DataTypes.NOW, // date d'aujourd'hui par défaut
-            allowNull: false,
-        },
-    },
 
-    {sequelize,
-        tableName: 'users',
-        modelName: 'User',
-    }
+User.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    username: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    firstname: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    lastname: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    email: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+      validate: {
+        isEmail: true,
+      },
+    },
+    avatar: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    is_verified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+    password: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+  },
+  {
+    sequelize,
+    tableName: "users",
+    modelName: "User",
+    underscored: true, // gère created_at, updated_at, cohérent avec tes seeds
+  }
 );
 
-export default User; 
+export default User;

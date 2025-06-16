@@ -1,7 +1,7 @@
 import * as dotenv from "dotenv";
 import type { NextFunction, Request, Response } from "express";
 import * as jwt from "jsonwebtoken";
-import type { reqUser } from "@/@types/userReq";
+import type { reqUser } from "../src/@types/userReq";
 
 dotenv.config();
 

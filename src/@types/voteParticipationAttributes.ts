@@ -1,7 +1,6 @@
 export type VoteParticipationAttributes = {
     id: number;
-    userId: number;
+    user_id: number;
     participation_id: number;
-    date_Vote: Date;
-
+    date_vote: Date;
 };
