@@ -3,6 +3,7 @@
 
 import { Request, Response } from "express";
 import User from "../models/User";
+import { UserAttributes } from "src/@types/userAttributes";
 // import { logger } from "../lib/logger";
 
 
@@ -74,4 +75,39 @@ export async function deleteUserById(req: Request, res: Response): Promise<void>
     });
   }
 }
+
+// *===================== Update Profil ==========================
+export async function UpdateProfil(req: Request, res: Response): Promise<void> {
+  try {
+   const userId = req.userId;
+
+// On vérifie que l'user existe bien
+    if (!userId) {
+     res.status(404).json({
+        error: "Id introuvable"})
+        return;
+    }
+    
+    // On liste les champs que l'user peut modifier
+    // On précise que ces données sont stockés dans le typage UserAttributes
+    const {username, firstname, lastname, avatar, email, is_verified, password} = req.body as UserAttributes;
+
+    //const profil = await User.findByPk(userId);
+    const profilUser = await User.update( // On appelle la bdd via la méthode update de Sequelize
+      {username, 
+      firstname,
+      lastname,
+      avatar,
+      email,
+      is_verified,
+      password}, 
+      {where: {id: userId}}); // On précise que l'id se trouve dans userId dans la bdd
+
+      res.status(200).json(profilUser); // On appelle la const
+      } catch (error) {
+        res.status(500).json({error :(error as Error).message});
+      };
+    
+    }
+
 
