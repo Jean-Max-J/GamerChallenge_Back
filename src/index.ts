@@ -6,6 +6,7 @@ import cors from 'cors';
 import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
 import authRoutes from './routes/authRoutes';
 import participationRoutes from './routes/participationRoutes';
+import voteParticipationRoutes from './routes/voteParticipationRoutes';
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.use(authRoutes)
 app.use(routerChallenges)
 app.use(GamesRoutes)
 app.use(participationRoutes)
+app.use(voteParticipationRoutes)
 
 app.listen(Number(PORT), async () => {
   try {
