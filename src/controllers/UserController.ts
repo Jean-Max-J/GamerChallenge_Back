@@ -3,7 +3,7 @@
 
 import { Request, Response } from "express";
 import User from "../models/User";
-import { logger } from "../lib/logger";
+// import { logger } from "../lib/logger";
 
 
 //* ===================== Se déconnecter ==========================
@@ -43,7 +43,7 @@ export async function getCurrentUser(req: Request, res: Response): Promise<void>
     // auth ok
     res.json({ isAuthenticated: true, user });
   } catch (error) {
-    logger.debug(error);
+    //logger.debug(error);
     res.json({ isAuthenticated: false, user: null });
   }
 }
