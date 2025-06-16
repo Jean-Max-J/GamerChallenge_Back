@@ -6,13 +6,17 @@ import User from "../models/User";
 import { logger } from "../lib/logger";
 
 
-// ===================== Se déconnecter ==========================
+//* ===================== Se déconnecter ==========================
 
 export async function logout(_: Request, res: Response): Promise<void> {
+    //Au logout je supprime les cookies.
+    res.clearCookie('accessToken');
+    res.clearCookie('csrfToken');
+    res.clearCookie('refreshToken')
     res.status(204).json({ status: 204, message: "Vous avez été déconnecté" });
 }
 
-// ===================== User profile ==========================
+//* ===================== User profile ==========================
 
 export async function getCurrentUser(req: Request, res: Response): Promise<void> {
   //! Todo Recuperé l'id de l'user par le token plutôt que dans req.params

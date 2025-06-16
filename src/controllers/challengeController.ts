@@ -15,7 +15,6 @@ export const createChallenge = async (req: Request, res: Response) => {
       creationDate: new Date(),
       user_id,
       game_id,
-      id: 0
     });
 
     res.status(201).json(newChallenge);

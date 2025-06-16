@@ -6,7 +6,7 @@ import type { reqUser } from "../src/@types/userReq";
 dotenv.config();
 
 export const authenticate = (req: Request,res:Response, next: NextFunction ): void => {
-    const authHeader = req.headers.authorization; 
+    const authHeader = req.cookies.acce; 
     if (!authHeader) {
         res.status(401).json({error: "vous n'êtes pas connecté !"})
         return;

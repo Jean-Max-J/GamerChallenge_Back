@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { VoteChallenge, User, Challenge } from "../models/Associations";
-import { VoteChallengeAttributes } from "@/@types/voteChallengeAttributes";
+import { VoteChallengeAttributes } from "../@types/voteChallengeAttributes";
 
 
 // Créer un vote pour un challenge

@@ -5,7 +5,7 @@ import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
 import User from '../models/User';  
 // Je recup la clé secrete et la string dit à ts que c'est pas undefined
-
+import crypto from 'crypto';
 
 // ** Créer un compte
 export async function signUp(req: Request, res: Response): Promise<void> {
@@ -74,24 +74,68 @@ export async function login(req: Request, res: Response): Promise<void> {
      return 
     }
 
-      //! TODO - On modifie en access token 
-    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET_KEY as string, {
+
+    // Le token d'accés a durée limité normalement (15 à 30 min max) pour s'authenthifier
+    //Il renvoi l'id USER , et la SECRET KEY 
+    const accessToken = jwt.sign({ id: user.id }, process.env.JWT_SECRET_KEY as string, {
       expiresIn: '1h',
     });
    
-    //! TODO - On crée le token CSRF et l'envoi (on va utilisé le package crypto à installer je pense ou du random UUID)
-
+    // On génére un token CSRF (y'a des modules plus pointue pour ça normalement) 
+    // On lui randomize les numéros et les mets en string d'hexadecimal
+    const csrfToken = crypto.randomBytes(32).toString('hex');
+    
+    //On crée le token de refresh qui est un token plus long
+    //Pour rester authenthifié 
     const refreshToken = jwt.sign(
     { id: user.id },
     process.env.JWT_REFRESH_SECRET_KEY as string,
     { expiresIn: "7d" }
   );
 
+  //On envoie l'accessToken dans un cookie qui ressemblera à :
+  // accessToken: <TOKEN>
+  res.cookie('accessToken', accessToken, {
+    //On lui dis que JS n'y aura pas accès
+    httpOnly: true,
+    //On lui dis qu'il ne sera pas utilisé qu'avec du HTTPS 
+    secure: false,
+    //Ici on lui indique si il est sur le même domaine ou non (dans notre cas non)
+    sameSite: 'lax',
+    //Sa durée de vie:
+    maxAge: 60 * 60 * 1000
+  })
+
+  //On envoie le refreshToken dans un cookie qui ressemblera à :
+  // refreshToken: <TOKEN>
+  res.cookie('refreshToken', refreshToken, {
+    //On lui dis que JS n'y aura pas accès
+    httpOnly: true,
+    //On lui dis qu'il ne sera pas utilisé qu'avec du HTTPS 
+    secure: false,
+    //Ici on lui indique si il est sur le même domaine ou non (dans notre cas non)
+    sameSite: 'lax',
+    //Sa durée de vie: 7 jours en millisecondes
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 jours
+  })
+
+    //On envoie le CSRF Token dans un cookie qui ressemblera à :
+  // csrfToken: <TOKEN>
+  res.cookie('csrfToken', csrfToken, {
+    //On lui dis que JS y aura accès
+    httpOnly: false,
+    //On lui dis qu'il ne sera pas utilisé qu'avec du HTTPS 
+    secure: false,
+    //Ici on lui indique si il est sur le même domaine ou non (dans notre cas non)
+    sameSite: 'lax',
+    //Sa durée de vie: 7 jours en millisecondes
+    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 jours
+  })
 
     const UserData = user.toJSON();
     delete (UserData as any).password; // ne pas renvoyer le mdp au client
 
-    res.json({ token, user: UserData });
+    res.json({ csrfToken, user: UserData });
     return 
   } catch (err: any) {
     console.error(err);
@@ -100,5 +144,45 @@ export async function login(req: Request, res: Response): Promise<void> {
   }
 }
 
- //! Todo méthode qui verifie si l'user est connecté pour lancer le decryptage du token & envoyé les données de l'utilisateur (pas obligatoire a voir si on en a besoin)
- //! TODO - crée une méthode qui refresh le token
+
+//* Une fonction de refreshToken pour rafraichir le token d'acces
+export async function refreshAccessToken(req: Request, res: Response){
+  try{
+    // Ici on met le  refreshToken que l'on récupère dans la request
+    const refreshToken = req.cookies.refreshToken;
+
+    if(!refreshToken) {
+      res.status(401).json({ message: 'Refresh token manquant' });
+      return;
+    }
+
+    //On décode le token
+   const decodedToken = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET_KEY as string) as {id: number}; 
+  
+   //On genere un nouveau token d'accès
+   const newAccessToken = jwt.sign({ id: decodedToken.id }, process.env.JWT_SECRET_KEY as string, {
+    expiresIn: '1h',
+  });
+ 
+  //On envoie le nouvel accessToken dans un cookie qui ressemblera à :
+  // accessToken: <TOKEN>
+  res.cookie('accessToken', newAccessToken, {
+    //On lui dis que JS n'y aura pas accès
+    httpOnly: true,
+    //On lui dis qu'il ne sera pas utilisé qu'avec du HTTPS 
+    secure: false,
+    //Ici on lui indique si il est sur le même domaine ou non (dans notre cas non)
+    sameSite: 'lax',
+    //Sa durée de vie:
+    maxAge: 60 * 60 * 1000
+  });
+
+  res.status(200).json({ message: 'Token raffraichi !' });
+  return;
+
+  }catch(err: any){
+    console.error(err);
+    res.status(401).json({ message: 'Refresh token expiré ou invalide'});
+    return;
+  }
+}

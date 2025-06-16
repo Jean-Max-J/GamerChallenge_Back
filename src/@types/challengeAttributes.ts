@@ -1,5 +1,5 @@
 export type ChallengeAttributes = {
-    id: number;
+    id?: number;
     title:string;
     slug: string;
     description: string;
