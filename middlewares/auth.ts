@@ -1,20 +1,18 @@
-import * as dotenv from "dotenv";
 import type { NextFunction, Request, Response } from "express";
 import * as jwt from "jsonwebtoken";
-import type { reqUser } from "../src/@types/userReq";
-
-dotenv.config();
 
 export const authenticate = (req: Request,res:Response, next: NextFunction ): void => {
-    const authHeader = req.cookies.acce; 
-    if (!authHeader) {
+    try {
+    const accessToken = req.cookies.accessToken;
+
+    if (!accessToken) {
         res.status(401).json({error: "vous n'êtes pas connecté !"})
         return;
     }
-   const token = authHeader.split(' ')[1]// je recup la premiere partie du header
-   try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY as string) as reqUser;
-       req.user = decoded
+
+      const decoded = jwt.verify(accessToken, process.env.JWT_SECRET_KEY as string) as {id: number};
+
+       req.userId = decoded.id
        next();
    } 
    
@@ -29,6 +27,8 @@ export const authenticate = (req: Request,res:Response, next: NextFunction ): vo
    }
 }
 
-//! TODO une function de verification de CSRF
+//* Function de validation du CSRF token
+
+
 
 //! TODO une function d'authenthification AVEC CSRF
