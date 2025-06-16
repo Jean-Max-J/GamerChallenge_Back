@@ -6,19 +6,16 @@ import cors from 'cors';
 import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
 import authRoutes from './routes/authRoutes';
 import participationRoutes from './routes/participationRoutes';
+import cookieParser from 'cookie-parser';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-
-  //! TODO ajouter  COOKIE PARSER
-
-
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // on initialise CORS
 app.use(cors({
