@@ -37,7 +37,11 @@ import { Participation, User, VoteChallenge } from '../models/Associations';
         include:[
           {model:Genre, through:{attributes:[]}},
           {model:Platform, through:{attributes:[]}},
-          {model:Challenge}
+          {model:Challenge, 
+            include: [
+              {model: User},
+            ]
+          }
         ]
       });
        res.status(200).json(games);

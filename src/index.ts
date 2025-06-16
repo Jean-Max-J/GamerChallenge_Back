@@ -5,6 +5,8 @@ import routerChallenges from './routes/challengeRoutes';
 import cors from 'cors';
 import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
 import authRoutes from './routes/authRoutes';
+import participationRoutes from './routes/participationRoutes';
+
 dotenv.config();
 
 const app = express();
@@ -29,6 +31,7 @@ app.use(cors({
 app.use(authRoutes)
 app.use(routerChallenges)
 app.use(GamesRoutes)
+app.use(participationRoutes)
 
 app.listen(Number(PORT), async () => {
   try {
