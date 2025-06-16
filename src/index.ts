@@ -7,6 +7,7 @@ import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
 import authRoutes from './routes/authRoutes';
 import participationRoutes from './routes/participationRoutes';
 import cookieParser from 'cookie-parser';
+import voteParticipationRoutes from './routes/voteParticipationRoutes';
 
 dotenv.config();
 
@@ -21,8 +22,8 @@ app.use(cookieParser());
 app.use(cors({
   //Origin lui donnée le site autorisés
   // à accéder à l'API
-   "origin": "*",
-  //"origin": 'http://localhost:5173',
+  //"origin": "*",
+  "origin": 'http://localhost:5173',
   //Les différentes méthodes autorisées pour les requêtes
   "methods": "*",
   //et les credentials pour les cookies etc...
@@ -33,6 +34,7 @@ app.use(authRoutes)
 app.use(routerChallenges)
 app.use(GamesRoutes)
 app.use(participationRoutes)
+app.use(voteParticipationRoutes)
 
 app.listen(Number(PORT), async () => {
   try {
