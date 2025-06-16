@@ -3,6 +3,7 @@ export type UserAttributes = {
     username:string;
     firstname: string;
     lastname: string;
+    avatar: string;
     email: string;
     is_verified: boolean;
     password: string;

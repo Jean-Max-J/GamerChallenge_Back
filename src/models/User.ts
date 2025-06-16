@@ -11,6 +11,7 @@ export class User
   declare public firstname: string;
   declare public lastname: string;
   declare public email: string;
+  declare public avatar: string;
   declare public is_verified: boolean;
   declare public password: string;
   declare public registration: Date;
@@ -46,6 +47,10 @@ User.init(
       validate: {
         isEmail: true,
       },
+    },
+    avatar: {
+      type: DataTypes.STRING,
+      allowNull: true,
     },
     is_verified: {
       type: DataTypes.BOOLEAN,
