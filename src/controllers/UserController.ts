@@ -19,9 +19,11 @@ export async function logout(_: Request, res: Response): Promise<void> {
 //* ===================== User profile ==========================
 
 export async function getCurrentUser(req: Request, res: Response): Promise<void> {
-  //! Todo Recuperé l'id de l'user par le token plutôt que dans req.params
   try {
-    const { userId } = req.params;
+      // On recupère l'user par l'id dans le token qui sera ajouter dans req. grace 
+      //au MW d'authenthification
+    const userId = req.userId;
+
     if (!userId) {
      res.status(404).json({
         error: "Id introuvable"})
@@ -31,6 +33,8 @@ export async function getCurrentUser(req: Request, res: Response): Promise<void>
     const user = await User.findByPk(userId, {
       attributes: { exclude: ["password"] }
     });
+
+
     if (!user) {
     res.status(404).json({
         error: "Utilisateur introuvable"})
