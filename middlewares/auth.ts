@@ -29,6 +29,46 @@ export const authenticate = (req: Request,res:Response, next: NextFunction ): vo
 
 //* Function de validation du CSRF token
 
+export const validateCsrfToken = (req: Request, res: Response, next: NextFunction): void => {
+    try{
+        //Si la méthode est GET a l'appel de la route, on a pas besoin du CSRF
+        //Donc on passe directe à la suite
+        if(req.method === 'GET'){
+            return next();
+        }
+    
+        //On recup le CSRF dans le HEADER 
+        const csrfToken = req.headers['x-csrf-token']
+    
+        if (!csrfToken) {
+            res.status(403).json({ error: "CSRF token manquant" });
+            return;
+        }
+    
+        //  On recupere le CSRF du cookie 
+        const csrfTokenCookie = req.cookies.csrfToken;
+    
+        //On verifie que les deux soient les mêmes
+        if (csrfToken !== csrfTokenCookie) {
+            res.status(403).json({ error: "CSRF token invalide" });
+            return;
+        }
+ 
+        next();
+    }catch(err){
+        res.status(401).json({message: 'Token CSRF invalide'})
+    }
+};
+
+//* Fonction d'authentification avec la fonction d'auth & du verify CSRF
+export const authenthicateAndCsrf = (req: Request, res: Response, next: NextFunction): void => {
+    authenticate(req, res, (err) => {
+        if (err) return;
+// Pour récupèrer les params de la fonction de CSRF | Mettre next dans les params
+
+        validateCsrfToken(req, res, next);
+    });
+}
 
 
-//! TODO une function d'authenthification AVEC CSRF
+
