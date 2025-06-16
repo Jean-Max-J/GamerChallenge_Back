@@ -8,6 +8,7 @@ import User from '../models/User';
 import crypto from 'crypto';
 import passwordSchema from '../schemas/password.schema';
 import emailSchema from '../schemas/email.schema';
+import { sendVerificationEmail } from '../services/nodemailer';
 
 // ** Créer un compte
 export async function signUp(req: Request, res: Response): Promise<void> {
@@ -40,12 +41,16 @@ export async function signUp(req: Request, res: Response): Promise<void> {
     // Hashage du mot de passe
     const hashed = await argon2.hash(password);
 
+    // On genere un token de verification
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+
     //le new user est stocké dans la bdd via Sequelzie 
     const user = await User.create({
       username,
       firstname,
       lastname,
       email,
+      verificationToken,
       password: hashed, // le mdp sera remplacé par le hash généré par argon2
       is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
       created_at: new Date(),
@@ -55,6 +60,9 @@ export async function signUp(req: Request, res: Response): Promise<void> {
     // On ne renvoit pas le mdp pour ne pas le renvoyer au client
     const UserData = user.toJSON();
     delete (UserData as any).password;
+
+    // On envoie le token de verification
+    await sendVerificationEmail(user, verificationToken);
 
    res.status(201).json({ user: UserData });
    return 
@@ -84,6 +92,12 @@ export async function login(req: Request, res: Response): Promise<void> {
       res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
       return 
     }
+
+    // On vérifie que le compte est vérifié
+    if (!user.is_verified) {
+      res.status(401).json({ message: '🫢 Votre compte n\'est pas activé, vérifiez votre email' });
+      return 
+    }  
 
     // On vérifie que le mdp correspond bien au hash sinon message erreur
     const valid = await argon2.verify(user.password, password);
@@ -201,6 +215,27 @@ export async function refreshAccessToken(req: Request, res: Response){
   }catch(err: any){
     console.error(err);
     res.status(401).json({ message: 'Refresh token expiré ou invalide'});
+    return;
+  }
+}
+
+export async function activateAccount(req: Request, res: Response){
+  try{
+    const { token } = req.params;
+    const user = await User.findOne({ where: { verificationToken: token } });
+    if (!user) {
+      res.status(404).json({ message: 'Token invalide' });
+      return;
+    }
+    user.is_verified = true;
+    user.verificationToken = '';
+
+    await user.save();
+    res.status(200).json({ message: 'Votre compte est activé !' });
+    return;
+  }catch(err: any){
+    console.error(err);
+    res.status(500).json({ message: 'Erreur serveur' });
     return;
   }
 }
