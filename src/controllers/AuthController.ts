@@ -25,13 +25,14 @@ export async function signUp(req: Request, res: Response): Promise<void> {
 
     //le new user est stocké dans la bdd via Sequelzie 
     const user = await User.create({
-        username,
-        firstname,
-        lastname,
-        email,
-        password: hashed, // le mdp sera remplacé par le hash généré par argon2
-        is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
-        created_at: new Date()
+      username,
+      firstname,
+      lastname,
+      email,
+      password: hashed, // le mdp sera remplacé par le hash généré par argon2
+      is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
+      created_at: new Date(),
+      avatar: ''
     });
 
     // Token avec l'id, signé et valabe 1h 
