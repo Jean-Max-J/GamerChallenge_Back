@@ -6,6 +6,8 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User';  
 // Je recup la clé secrete et la string dit à ts que c'est pas undefined
 import crypto from 'crypto';
+import passwordSchema from '../schemas/password.schema';
+import emailSchema from '../schemas/email.schema';
 
 // ** Créer un compte
 export async function signUp(req: Request, res: Response): Promise<void> {
@@ -18,6 +20,22 @@ export async function signUp(req: Request, res: Response): Promise<void> {
       email: string;
       password: string;
   };
+
+  // On vérifie que le mdp et l'email correspondent au schema
+  const passwordValidation = passwordSchema.safeParse(password);
+  const emailValidation = emailSchema.safeParse(email);
+
+  if (!passwordValidation.success) {
+    const messages = passwordValidation.error.errors.map((error) => error.message);
+    res.status(400).json({ messages});
+    return;
+  }
+
+  if (!emailValidation.success) {
+    const messages = emailValidation.error.errors.map((error) => error.message);
+    res.status(400).json({ messages});
+    return;
+  }
 
     // Hashage du mot de passe
     const hashed = await argon2.hash(password);
