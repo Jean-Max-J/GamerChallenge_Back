@@ -55,6 +55,7 @@ export async function login(req: Request, res: Response) {
       password: string;
     };
 
+
     // On va chrcher l'user dans la bdd via l'email car unique
     const user = await User.findOne({ where: { email } });
     if (!user) {
@@ -68,18 +69,19 @@ export async function login(req: Request, res: Response) {
       return res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
     }
 
-    
+      //! TODO - On modifie en access token 
     const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET_KEY as string, {
       expiresIn: '1h',
     });
-
    
+    //! TODO - On crée le token CSRF et l'envoi (on va utilisé le package crypto à installer je pense ou du random UUID)
 
     const refreshToken = jwt.sign(
     { id: user.id },
     process.env.JWT_REFRESH_SECRET_KEY as string,
     { expiresIn: "7d" }
   );
+
 
     const UserData = user.toJSON();
     delete (UserData as any).password; // ne pas renvoyer le mdp au client
@@ -90,3 +92,6 @@ export async function login(req: Request, res: Response) {
     return res.status(500).json({ message: 'Erreur serveur' });
   }
 }
+
+ //! Todo méthode qui verifie si l'user est connecté pour lancer le decryptage du token & envoyé les données de l'utilisateur (pas obligatoire a voir si on en a besoin)
+ //! TODO - crée une méthode qui refresh le token

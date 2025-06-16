@@ -8,6 +8,8 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+  //! TODO ajouter express.JSON & COOKIE PARSER
+
 app.get('/', (_, res) => {
   res.send('Test');
 });

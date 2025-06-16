@@ -15,6 +15,7 @@ export async function logout(_: Request, res: Response): Promise<void> {
 // ===================== User profile ==========================
 
 export async function getCurrentUser(req: Request, res: Response): Promise<void> {
+  //! Todo Recuperé l'id de l'user par le token plutôt que dans req.params
   try {
     const { userId } = req.params;
     if (!userId) {

@@ -28,3 +28,7 @@ export const authenticate = (req: Request,res:Response, next: NextFunction ): vo
     res.status(500).json({ error: (err as Error).message})
    }
 }
+
+//! TODO une function de verification de CSRF
+
+//! TODO une function d'authenthification AVEC CSRF
