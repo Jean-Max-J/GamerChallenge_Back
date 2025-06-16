@@ -12,7 +12,7 @@ authRoutes.post('/signup', signUp)
 authRoutes.post('/refreshToken', refreshAccessToken);
 
 authRoutes.delete('/user/:id', authenthicateAndCsrf, deleteUserById);
-authRoutes.get('/user/data', authenticate, getCurrentUser);
+authRoutes.get('/user/profile', authenticate, getCurrentUser);
 authRoutes.post('/logout', authenticate, logout);
 
 export default authRoutes;

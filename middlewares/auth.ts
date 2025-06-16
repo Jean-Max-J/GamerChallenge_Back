@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
-import * as jwt from "jsonwebtoken";
+import jwt from 'jsonwebtoken';
+
 
 export const authenticate = (req: Request,res:Response, next: NextFunction ): void => {
     try {
@@ -17,13 +18,8 @@ export const authenticate = (req: Request,res:Response, next: NextFunction ): vo
    } 
    
    catch (err) {
-       if (err instanceof jwt.TokenExpiredError || err instanceof jwt.JsonWebTokenError)
-       {
-        res.status(401).json({
-       error: "Problème lié au token"})
-       return;
-       };
     res.status(500).json({ error: (err as Error).message})
+    return
    }
 }
 
@@ -57,6 +53,7 @@ export const validateCsrfToken = (req: Request, res: Response, next: NextFunctio
         next();
     }catch(err){
         res.status(401).json({message: 'Token CSRF invalide'})
+        return
     }
 };
 
