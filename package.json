@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "lint": "eslint \"src/**/*.{js,ts,tsx}\"",
-    "dev": "tsx src/index.ts",
+    "dev": "CHOKIDAR_USEPOLLING=true tsx watch src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "migrate": "tsx src/database/migrations/migration.ts",
     "seed": "tsx src/database/seeders/data.ts"
