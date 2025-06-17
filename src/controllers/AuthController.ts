@@ -22,29 +22,29 @@ export async function signUp(req: Request, res: Response): Promise<void> {
       password: string;
     };
 
-  // On vérifie que le mdp et l'email correspondent au schema
-  const passwordValidation = passwordSchema.safeParse(password);
-  const emailValidation = emailSchema.safeParse(email);
+    // On vérifie que le mdp et l'email correspondent au schema
+    const passwordValidation = passwordSchema.safeParse(password);
+    const emailValidation = emailSchema.safeParse(email);
 
-  if (!passwordValidation.success) {
-    const messages = passwordValidation.error.errors.map((error) => error.message);
-    res.status(400).json({ messages});
-    return;
-  }
+    if (!passwordValidation.success) {
+      const messages = passwordValidation.error.errors.map((error) => error.message);
+      res.status(400).json({ messages });
+      return;
+    }
 
-  if (!emailValidation.success) {
-    const messages = emailValidation.error.errors.map((error) => error.message);
-    res.status(400).json({ messages});
-    return;
-  }
+    if (!emailValidation.success) {
+      const messages = emailValidation.error.errors.map((error) => error.message);
+      res.status(400).json({ messages });
+      return;
+    }
 
     // Hashage du mot de passe
     const hashed = await argon2.hash(password);
-    
+
     // On genere un token de verification
     const verificationToken = crypto.randomBytes(32).toString('hex');
 
-    //le new user est stocké dans la bdd via Sequelzie 
+    //le new user est stocké dans la bdd via Sequelzie
     const user = await User.create({
       username,
       firstname,
@@ -61,13 +61,11 @@ export async function signUp(req: Request, res: Response): Promise<void> {
     const UserData = user.toJSON();
     delete (UserData as any).password;
 
-
     // On envoie le token de verification
     await sendVerificationEmail(user, verificationToken);
 
-   res.status(201).json({ user: UserData });
-   return 
-
+    res.status(201).json({ user: UserData });
+    return;
   } catch (err: any) {
     console.error(err);
     // Erreur si la création ne se fait pas
@@ -95,9 +93,9 @@ export async function login(req: Request, res: Response): Promise<void> {
 
     // On vérifie que le compte est vérifié
     if (!user.is_verified) {
-      res.status(401).json({ message: '🫢 Votre compte n\'est pas activé, vérifiez votre email' });
-      return 
-    }  
+      res.status(401).json({ message: "🫢 Votre compte n'est pas activé, vérifiez votre email" });
+      return;
+    }
 
     // On vérifie que le mdp correspond bien au hash sinon message erreur
     const valid = await argon2.verify(user.password, password);
@@ -216,7 +214,6 @@ export async function refreshAccessToken(req: Request, res: Response) {
   }
 }
 
-
 //* ===================== Gestion de la deconnexion et suppression des cookies ==========================
 export async function logout(_req: Request, res: Response): Promise<void> {
   //Au logout je supprime les cookies.
@@ -224,10 +221,11 @@ export async function logout(_req: Request, res: Response): Promise<void> {
   res.clearCookie('csrfToken');
   res.clearCookie('refreshToken');
   res.status(204).json({ status: 204, message: 'Vous avez été déconnecté' });
+}
 
-  //* ===================== Gestion de l'activation des comptes après inscription ==========================
-export async function activateAccount(req: Request, res: Response){
-  try{
+//* ===================== Gestion de l'activation des comptes après inscription ==========================
+export async function activateAccount(req: Request, res: Response) {
+  try {
     const { token } = req.params;
     const user = await User.findOne({ where: { verificationToken: token } });
     if (!user) {
@@ -240,10 +238,9 @@ export async function activateAccount(req: Request, res: Response){
     await user.save();
     res.status(200).json({ message: 'Votre compte est activé !' });
     return;
-  }catch(err: any){
+  } catch (err: any) {
     console.error(err);
     res.status(500).json({ message: 'Erreur serveur' });
     return;
   }
-
 }
