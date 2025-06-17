@@ -6,6 +6,7 @@ import Platform from "./Platform";
 import User from "../models/User";
 import VoteChallenge from "./VoteChallenge";
 import VoteParticipation from "../models/VoteParticipation";
+import Comment from "./Comment";
 
 // === Relation 1-N : Un utilisateur propose plusieurs défis ===
 User.hasMany(Challenge, { foreignKey: 'user_id' });
@@ -18,6 +19,10 @@ Participation.belongsTo(Challenge, { foreignKey: 'challenge_id'});
 // === Relation 1-N : Un utilisateur soumet plusieurs participations ===
 User.hasMany(Participation, { foreignKey: 'user_id'});
 Participation.belongsTo(User, { foreignKey: 'user_id'});
+
+User.hasMany(Comment,{foreignKey:'user_id'});
+Comment.belongsTo(User,{foreignKey:'user_id'});
+
 
 // === Relation 1-N : Un utilisateur vote pour plusieurs défis ===
 User.hasMany(VoteChallenge, { foreignKey: 'user_id'});

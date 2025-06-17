@@ -3,9 +3,11 @@
 import { Router } from 'express';
 import authRoutes from './authRoutes';
 import routerChallenges from './challengeRoutes';
-import GamesRoutes from './gamesRoutes';
+import GamesRoutes from './GamesRoutes';
 import participationRoutes from './participationRoutes';
 import userRoutes from './userRoutes';
+import commentRoutes from './commentRoutes';
+import searchRoutes from './searchRoutes';
 
 const router = Router();
 
@@ -14,5 +16,7 @@ router.use(routerChallenges);
 router.use(GamesRoutes);
 router.use(participationRoutes);
 router.use(userRoutes);
+router.use(commentRoutes);
+router.use(searchRoutes);
 
 export default router;

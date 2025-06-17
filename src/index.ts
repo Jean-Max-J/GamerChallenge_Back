@@ -19,7 +19,6 @@ app.use(
   cors({
     //Origin lui donnée le site autorisés
     // à accéder à l'API
-    // origin: '*',
     origin: 'http://localhost:5173',
     //Les différentes méthodes autorisées pour les requêtes
     methods: '*',

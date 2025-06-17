@@ -6,6 +6,8 @@ import User from '../models/User';
 import { UserAttributes } from '../@types/userAttributes';
 import Participation from '../models/Participation';
 import VoteParticipation from '../models/VoteParticipation';
+import { Op } from 'sequelize';
+import { Challenge, Game } from '../models/Associations';
 // import { logger } from "../lib/logger";
 
 //* ===================== User profile ==========================
@@ -133,10 +135,18 @@ export async function getUserByUsername(req: Request, res: Response): Promise<vo
       username = String(username);
     }
 
-    const user = await User.findOne({
-      where: { username },
+    //On formate le username pour le LIKE de postgreSQL
+    const usernameLike = `%${username}%`;
+
+    const user = await User.findAll({
+      where: { username: { [Op.like]: usernameLike } },
       attributes: { exclude: ['password'] },
-      include: [{ model: Participation, include: [{ model: VoteParticipation }] }],
+      include: [
+        {
+          model: Participation,
+          include: [{ model: VoteParticipation }, { model: Challenge, include: [{ model: Game }] }],
+        },
+      ],
     });
 
     if (!user) {
