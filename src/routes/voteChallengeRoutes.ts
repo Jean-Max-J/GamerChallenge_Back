@@ -1,12 +1,10 @@
-import { Router } from "express";
-import {
-  voteChallenge,
-  getAllVotesChallenge,
-} from "../controllers/voteChallengeController";
+import { Router } from 'express';
+import { voteChallenge, getAllVotesChallenge } from '../controllers/voteChallengeController';
+import { sanitizer } from '../utils/sanitizer';
 
 const router = Router();
 
-router.post("/voteChallenge", voteChallenge);
-router.get("/getvoteChallenge", getAllVotesChallenge);
+router.post('/voteChallenge', sanitizer, voteChallenge);
+router.get('/getvoteChallenge', getAllVotesChallenge);
 
 export default router;

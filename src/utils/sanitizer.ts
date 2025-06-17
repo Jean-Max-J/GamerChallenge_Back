@@ -15,17 +15,27 @@ export const sanitizer = (req: Request, _res: Response, next: NextFunction) => {
 
 const sanitizeObject = (obj: Record<string, string>) => {
   for (const key in obj) {
-    if (typeof obj[key] === 'string') {
-      obj[key] = sanitizeString(obj[key]);
+    if (obj[key] && typeof obj[key] === 'string') {
+      if (obj[key] !== 'password' && obj[key] !== 'email') {
+        obj[key] = sanitizeString(obj[key]);
+      }
     }
   }
   return obj;
 };
 
 const sanitizeString = (str: string) => {
-  return str.trim().replace(/[<>"'`&]/g, '');
+  if (str !== 'password' && str !== 'email') {
+    return str.trim().replace(/[<>"'`&]/g, '');
+  }
+  return str;
 };
 
 const sanitizeArray = (arr: string[]) => {
-  return arr.map((item) => sanitizeString(item));
+  return arr.map((item) => {
+    if (item !== 'password' && item !== 'email') {
+      return sanitizeString(item);
+    }
+    return item;
+  });
 };
