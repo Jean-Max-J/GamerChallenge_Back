@@ -1,7 +1,7 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../configs/sequelize';
 
-import { CommentAttributes } from '../@types/commentAttributes';
+import type { CommentAttributes } from '../@types/commentAttributes';
 
 export class Comment extends Model<CommentAttributes> implements CommentAttributes {
   // Déclaration des propriétés du modèle
@@ -35,7 +35,6 @@ Comment.init(
           type: DataTypes.STRING,
           allowNull: false,
       },
-      created_at: ''
   },
   {
     sequelize,
