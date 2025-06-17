@@ -115,3 +115,37 @@ export async function getAllUsers(_req: Request, res: Response): Promise<void> {
     return;
   }
 }
+
+// *===================== By Username ==========================
+export async function getUserByUsername(req: Request, res: Response): Promise<void> {
+  try {
+    let { username } = req.query;
+
+    if (!username) {
+      res.status(400).json({ error: "Le nom d'utilisateur est requis" });
+      return;
+    }
+
+    // Verifié que l'username est bien une string sinon on le convertie
+    if (Array.isArray(username)) {
+      username = username[0];
+    } else if (typeof username !== 'string') {
+      username = String(username);
+    }
+
+    const user = await User.findOne({
+      where: { username },
+      attributes: { exclude: ['password'] },
+      include: [{ model: Participation, include: [{ model: VoteParticipation }] }],
+    });
+
+    if (!user) {
+      res.status(404).json({ error: 'Utilisateur introuvable' });
+      return;
+    }
+
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
+  }
+}
