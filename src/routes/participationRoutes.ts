@@ -9,14 +9,30 @@ import { sanitizer } from '../utils/sanitizer';
 const router = Router();
 
 /**
- * PUT /participation/create
- * @summary Crée une participation
+ * POST /participation/create
+ * @summary Create a new participation
  * @tags Participation
- * @param {object} request.body - Les données de la participation
- * @return {object} 200 - Création de la participation reussi - application/json
+ * @param {ParticipationAttributes} request.body.required - Participation data
+ * @return {ParticipationAttributes} 200 - Participation successfully created - application/json
  */
 router.post('/participation/create', sanitizer, createParticipation);
+
+/**
+ * GET /participations
+ * @summary Retrieve all participations
+ * @tags Participation
+ * @return {ParticipationAttributes[]} 200 - List of participations - application/json
+ */
 router.get('/participations', getAllParticipations);
+
+/**
+ * GET /participations/{id}
+ * @summary Retrieve a participation by ID
+ * @tags Participation
+ * @param {number} id.path.required - Participation ID
+ * @return {ParticipationAttributes} 200 - Participation found - application/json
+ * @return {object} 404 - Participation not found - application/json
+ */
 router.get('/participations/:id', getParticipationById);
 
 export default router;

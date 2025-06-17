@@ -6,13 +6,16 @@ export function buildSwaggerConfig() {
     info: {
       version: '1.0.0',
       title: 'GamerChallenges',
-      description: 'Les challenges :D',
+      description: 'Share, play, and win !',
     },
     servers: [
       { url: `http://localhost:${process.env.PORT || 3000}/`, description: 'Local server' },
     ],
-    baseDir: resolve(dirname(fileURLToPath(import.meta.url)), '..'), // points to src/
+    baseDir: resolve(dirname(fileURLToPath(import.meta.url)), '..'),
     swaggerUIPath: '/docs',
-    filesPattern: './routes/**/*.ts', // matches all route files in src/routes/
+    filesPattern: ['routes/**/*.ts', '@types/**/*.ts'],
+    exposeSwaggerUI: true,
+    notRequiredAsNullable: true,
+    multiple: true,
   };
 }

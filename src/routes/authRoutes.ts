@@ -15,7 +15,19 @@ const router = express.Router();
  * POST /login
  * @summary Login api endpoint
  * @tags Authenthification
- * @return {object} 200 - success response - application/json
+ * @param {object} request.body.required - application/json
+ * @return {object} 200 - Success response - application/json
+ * @return {object} 401 - Invalid credentials - application/json
+ * @example request - application/json
+ * {
+ *   "email": "user@example.com",
+ *   "password": "yourpassword"
+ * }
+ * @example response - 200 - application/json
+ * {
+ *   "accessToken": "JWT access token",
+ *   "refreshToken": "JWT refresh token"
+ * }
  */
 router.post('/login', login);
 
@@ -23,7 +35,21 @@ router.post('/login', login);
  * POST /signup
  * @summary Signup api endpoint
  * @tags Authenthification
- * @return {array<void>} 200 - success response - application/json
+ * @param {object} request.body.required - application/json
+ * @return {object} 201 - User created successfully - application/json
+ * @return {object} 400 - Validation error - application/json
+ * @example request - application/json
+ * {
+ *   "firstname": "yourfirstname",
+ *   "lastname": "yourlastname"
+ *   "email": "user@example.com",
+ *   "password": "yourpassword",
+ *   "username": "yourusername"
+ * }
+ * @example response - 201 - application/json
+ * {
+ *   "message": "Success message"
+ * }
  */
 router.post('/signup', sanitizer, signUp);
 
@@ -31,7 +57,15 @@ router.post('/signup', sanitizer, signUp);
  * POST /logout
  * @summary Logout api endpoint
  * @tags Authenthification
- * @return {array<void>} 200 - success response - application/json
+ * @param {object} request.body.optional - application/json
+ * @return {object} 200 - Logout successful - application/json
+ * @return {object} 401 - Unauthorized - application/json
+ * @example request - application/json
+ * {}
+ * @example response - 200 - application/json
+ * {
+ *   "message": "Success message"
+ * }
  */
 router.post('/logout', authenticate, logout);
 
@@ -39,8 +73,15 @@ router.post('/logout', authenticate, logout);
  * GET /verify/{token}
  * @summary Verify Token api endpoint
  * @tags Authenthification
- * @param {string} token.path.required - token to verify
- * @return {object} 200 - success response - application/json
+ * @param {string} token.path.required - Token to verify
+ * @return {object} 200 - Account activated - application/json
+ * @return {object} 400 - Invalid or expired token - application/json
+ * @example request - application/json
+ * {}
+ * @example response - 200 - application/json
+ * {
+ *   "message": "Success message"
+ * }
  */
 router.get('/verify/:token', activateAccount);
 
@@ -48,7 +89,18 @@ router.get('/verify/:token', activateAccount);
  * POST /refreshToken
  * @summary Refresh token api endpoint
  * @tags Authenthification
- * @return {array<void>} 200 - success response - application/json
+ * @param {object} request.body.required - application/json
+ * @return {object} 200 - New tokens - application/json
+ * @return {object} 401 - Invalid refresh token - application/json
+ * @example request - application/json
+ * {
+ *   "refreshToken": "your-refresh-token"
+ * }
+ * @example response - 200 - application/json
+ * {
+ *   "accessToken": "New JWT access token",
+ *   "refreshToken": "New JWT refresh token"
+ * }
  */
 router.post('/refreshToken', refreshAccessToken);
 
