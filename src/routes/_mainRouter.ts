@@ -6,6 +6,7 @@ import routerChallenges from './challengeRoutes';
 import GamesRoutes from './gamesRoutes';
 import participationRoutes from './participationRoutes';
 import userRoutes from './userRoutes';
+import searchRoutes from './searchRoutes';
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use(routerChallenges);
 router.use(GamesRoutes);
 router.use(participationRoutes);
 router.use(userRoutes);
+router.use(searchRoutes);
 
 export default router;
