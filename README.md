@@ -18,7 +18,7 @@ Remplacer les variables par les valeurs de votre configuration.
 'DB_URL':
 -remplacer le champs <ADMIN_USER> par votre nom d'utilisateur.
 -remplacer le champs <ADMIN_PASSWORD> par votre mot de passe.
--remplacer le champs <DB_NAME> par votre nom de base de données (qualiextra).
+-remplacer le champs <DB_NAME> par votre nom de base de données.
 -remplacer le champs <PORT> par le port de votre serveur BDD.
 
 'JWT_SECRET': remplacer par votre clé secrète.
