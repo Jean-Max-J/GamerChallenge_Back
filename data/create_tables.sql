@@ -93,4 +93,12 @@ CREATE TABLE game_platforms (
   PRIMARY KEY (gameId, plateformeId)
 );
 
+CREATE TABLE comment(
+  id SERIAL PRIMARY KEY,
+  content TEXT NOT NULL,
+  userId INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  date_comment TIMESTAMP NOT NULL DEFAULT NOW(),
+);
+ 
+
 COMMIT;

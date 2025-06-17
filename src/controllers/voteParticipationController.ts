@@ -19,7 +19,7 @@ const voteParticipationController = {
     }
   },
 
-  async findAll(req: Request, res: Response) {
+  async findAll(_req: Request, res: Response) {
     try {
       const votes = await VoteParticipation.findAll({
         include: [{ model: User }, { model: Participation }],
