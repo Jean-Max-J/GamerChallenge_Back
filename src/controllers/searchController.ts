@@ -7,7 +7,7 @@ export const searchByQuery = async (req: Request, res: Response) => {
     let { query } = req.query;
 
     if (!query) {
-      res.status(400).json({ error: "Le nom d'utilisateur est requis" });
+      res.status(400).json({ error: 'Une valeur est nécessaire pour rechercher' });
       return;
     }
 

@@ -1,6 +1,6 @@
-import { Request, Response } from "express";
-import { Participation, User, Challenge, VoteParticipation, Game } from "../models/Associations";
-import { ParticipationAttributes } from "../@types/participationAttributes";
+import { Request, Response } from 'express';
+import { Participation, User, Challenge, VoteParticipation, Game } from '../models/Associations';
+import { ParticipationAttributes } from '../@types/participationAttributes';
 
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response) => {
@@ -11,7 +11,7 @@ export const createParticipation = async (req: Request, res: Response) => {
       video_url,
       user_id,
       challenge_id,
-    }as ParticipationAttributes);
+    } as ParticipationAttributes);
 
     res.status(201).json(participation);
   } catch (error) {
@@ -21,20 +21,18 @@ export const createParticipation = async (req: Request, res: Response) => {
 
 // Liste des participations
 export const getAllParticipations = async (req: Request, res: Response) => {
-    const { limit = 10 } = req.query;
-    const { offset = 0 } = req.query;
-    const { sortField = "id" } = req.query as { sortField: string };
-    const { sortOrder = "DESC" } = req.query;
+  const { limit = 10 } = req.query;
+  const { offset = 0 } = req.query;
+  const { sortField = 'id' } = req.query as { sortField: string };
+  const { sortOrder = 'DESC' } = req.query;
   try {
     const participations = await Participation.findAll({
       limit: Number(limit),
       offset: Number(offset),
-      order: [[sortField, sortOrder as "ASC" | "DESC"]],
+      order: [[sortField, sortOrder as 'ASC' | 'DESC']],
       include: [
         { model: User },
-        { model: Challenge, include: [
-          {model: Game},
-        ] },
+        { model: Challenge, include: [{ model: Game }] },
         { model: VoteParticipation },
       ],
     });
@@ -48,9 +46,11 @@ export const getAllParticipations = async (req: Request, res: Response) => {
 export const getParticipationById = async (_req: Request, res: Response): Promise<void> => {
   try {
     const { id } = _req.params;
-    const participation = await Participation.findByPk(id);
+    const participation = await Participation.findByPk(id, {
+      include: { model: Challenge, include: [{ model: Game }] },
+    });
     if (!participation) {
-      res.status(404).json({ error: "Participation not found" });
+      res.status(404).json({ error: 'Participation not found' });
       return;
     }
     res.status(200).json(participation);
