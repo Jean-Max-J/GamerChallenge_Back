@@ -6,6 +6,9 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User';
 // Je recup la clé secrete et la string dit à ts que c'est pas undefined
 import crypto from 'crypto';
+import passwordSchema from '../schemas/password.schema';
+import emailSchema from '../schemas/email.schema';
+import { sendVerificationEmail } from '../services/nodemailer';
 
 //* ===================== Créer un compte ==========================
 export async function signUp(req: Request, res: Response): Promise<void> {
@@ -19,15 +22,35 @@ export async function signUp(req: Request, res: Response): Promise<void> {
       password: string;
     };
 
+  // On vérifie que le mdp et l'email correspondent au schema
+  const passwordValidation = passwordSchema.safeParse(password);
+  const emailValidation = emailSchema.safeParse(email);
+
+  if (!passwordValidation.success) {
+    const messages = passwordValidation.error.errors.map((error) => error.message);
+    res.status(400).json({ messages});
+    return;
+  }
+
+  if (!emailValidation.success) {
+    const messages = emailValidation.error.errors.map((error) => error.message);
+    res.status(400).json({ messages});
+    return;
+  }
+
     // Hashage du mot de passe
     const hashed = await argon2.hash(password);
+    
+    // On genere un token de verification
+    const verificationToken = crypto.randomBytes(32).toString('hex');
 
-    //le new user est stocké dans la bdd via Sequelzie
+    //le new user est stocké dans la bdd via Sequelzie 
     const user = await User.create({
       username,
       firstname,
       lastname,
       email,
+      verificationToken,
       password: hashed, // le mdp sera remplacé par le hash généré par argon2
       is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
       created_at: new Date(),
@@ -38,8 +61,13 @@ export async function signUp(req: Request, res: Response): Promise<void> {
     const UserData = user.toJSON();
     delete (UserData as any).password;
 
-    res.status(201).json({ user: UserData });
-    return;
+
+    // On envoie le token de verification
+    await sendVerificationEmail(user, verificationToken);
+
+   res.status(201).json({ user: UserData });
+   return 
+
   } catch (err: any) {
     console.error(err);
     // Erreur si la création ne se fait pas
@@ -64,6 +92,12 @@ export async function login(req: Request, res: Response): Promise<void> {
       res.status(401).json({ message: '🫢 Attention, tes identifiants sont incorrects' });
       return;
     }
+
+    // On vérifie que le compte est vérifié
+    if (!user.is_verified) {
+      res.status(401).json({ message: '🫢 Votre compte n\'est pas activé, vérifiez votre email' });
+      return 
+    }  
 
     // On vérifie que le mdp correspond bien au hash sinon message erreur
     const valid = await argon2.verify(user.password, password);
@@ -182,10 +216,34 @@ export async function refreshAccessToken(req: Request, res: Response) {
   }
 }
 
-export async function logout(_: Request, res: Response): Promise<void> {
+
+//* ===================== Gestion de la deconnexion et suppression des cookies ==========================
+export async function logout(_req: Request, res: Response): Promise<void> {
   //Au logout je supprime les cookies.
   res.clearCookie('accessToken');
   res.clearCookie('csrfToken');
   res.clearCookie('refreshToken');
   res.status(204).json({ status: 204, message: 'Vous avez été déconnecté' });
+
+  //* ===================== Gestion de l'activation des comptes après inscription ==========================
+export async function activateAccount(req: Request, res: Response){
+  try{
+    const { token } = req.params;
+    const user = await User.findOne({ where: { verificationToken: token } });
+    if (!user) {
+      res.status(404).json({ message: 'Token invalide' });
+      return;
+    }
+    user.is_verified = true;
+    user.verificationToken = '';
+
+    await user.save();
+    res.status(200).json({ message: 'Votre compte est activé !' });
+    return;
+  }catch(err: any){
+    console.error(err);
+    res.status(500).json({ message: 'Erreur serveur' });
+    return;
+  }
+
 }
