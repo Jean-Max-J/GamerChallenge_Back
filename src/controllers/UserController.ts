@@ -6,6 +6,8 @@ import User from '../models/User';
 import { UserAttributes } from '../@types/userAttributes';
 import Participation from '../models/Participation';
 import VoteParticipation from '../models/VoteParticipation';
+import { Op } from 'sequelize';
+import { Challenge, Game } from '../models/Associations';
 // import { logger } from "../lib/logger";
 
 //* ===================== User profile ==========================
@@ -113,5 +115,47 @@ export async function getAllUsers(_req: Request, res: Response): Promise<void> {
   } catch (error) {
     res.status(500).json({ error: (error as Error).message });
     return;
+  }
+}
+
+// *===================== By Username ==========================
+export async function getUserByUsername(req: Request, res: Response): Promise<void> {
+  try {
+    let { username } = req.query;
+
+    if (!username) {
+      res.status(400).json({ error: "Le nom d'utilisateur est requis" });
+      return;
+    }
+
+    // Verifié que l'username est bien une string sinon on le convertie
+    if (Array.isArray(username)) {
+      username = username[0];
+    } else if (typeof username !== 'string') {
+      username = String(username);
+    }
+
+    //On formate le username pour le LIKE de postgreSQL
+    const usernameLike = `%${username}%`;
+
+    const user = await User.findAll({
+      where: { username: { [Op.like]: usernameLike } },
+      attributes: { exclude: ['password'] },
+      include: [
+        {
+          model: Participation,
+          include: [{ model: VoteParticipation }, { model: Challenge, include: [{ model: Game }] }],
+        },
+      ],
+    });
+
+    if (!user) {
+      res.status(404).json({ error: 'Utilisateur introuvable' });
+      return;
+    }
+
+    res.status(200).json(user);
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
   }
 }

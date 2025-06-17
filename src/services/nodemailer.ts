@@ -14,10 +14,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export const sendVerificationEmail = async (
-  user: UserAttributes,
-  verificationToken: string,
-) => {
+export const sendVerificationEmail = async (user: UserAttributes, verificationToken: string) => {
   const verificationUrl = `${process.env.VERIFICATION_URL}/${verificationToken}`;
 
   // configuration du mail de vérification
@@ -33,7 +30,7 @@ export const sendVerificationEmail = async (
       <p>Ce lien expirera dans 24 heures.</p>
     `,
   };
-  
+
   // Envoi du mail de vérification
   await transporter.sendMail(mailOptions);
 };

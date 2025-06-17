@@ -7,6 +7,7 @@ import GamesRoutes from './GamesRoutes';
 import participationRoutes from './participationRoutes';
 import userRoutes from './userRoutes';
 import commentRoutes from './commentRoutes';
+import searchRoutes from './searchRoutes';
 
 const router = Router();
 
@@ -16,5 +17,6 @@ router.use(GamesRoutes);
 router.use(participationRoutes);
 router.use(userRoutes);
 router.use(commentRoutes);
+router.use(searchRoutes);
 
 export default router;
