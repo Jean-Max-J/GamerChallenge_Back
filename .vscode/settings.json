@@ -15,4 +15,7 @@
   "json.format.enable": true,
   "json.schemaDownload.enable": true,
   "json.validate.enable": false,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
 }
