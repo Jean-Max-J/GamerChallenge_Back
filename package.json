@@ -21,6 +21,7 @@
     "crypto": "^1.0.1",
     "dotenv": "^16.5.0",
     "express": "^5.1.0",
+    "express-jsdoc-swagger": "^1.8.0",
     "fakefilter": "^0.1.1237",
     "jsonwebtoken": "^9.0.2",
     "nodemailer": "^7.0.3",

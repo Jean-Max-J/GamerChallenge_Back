@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import mainRouter from './routes/_mainRouter';
+import { buildSwaggerConfig } from './configs/swagger.conf';
+import expressJSDocSwagger from 'express-jsdoc-swagger';
 
 dotenv.config();
 
@@ -39,6 +41,6 @@ app.listen(Number(PORT), async () => {
   } catch (error) {
     console.error('Erreur : Pas de connexion :', error);
   }
-
+  expressJSDocSwagger(app)(buildSwaggerConfig());
   console.log(`Server running ✅ at http://localhost:${PORT}`);
 });

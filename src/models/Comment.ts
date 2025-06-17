@@ -17,30 +17,29 @@ export class Comment extends Model<CommentAttributes> implements CommentAttribut
 
 Comment.init(
   {
-      id: {
-          type: DataTypes.INTEGER,
-          primaryKey: true,
-          autoIncrement: true,
-          allowNull: false,
-      },
-      user_id: {
-          type: DataTypes.INTEGER,
-          allowNull: false,
-      },
-      challenge_id: {
-          type: DataTypes.INTEGER,
-          allowNull: false,
-      },
-      content: {
-          type: DataTypes.STRING,
-          allowNull: false,
-      },
-      created_at: ''
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+      allowNull: false,
+    },
+    user_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    challenge_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    content: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
   },
   {
     sequelize,
     tableName: 'comments',
-    modelName:'Comment',
+    modelName: 'Comment',
     underscored: true,
   },
 );
