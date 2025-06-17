@@ -14,6 +14,6 @@ router.delete('/user/:id', authenthicateAndCsrf, deleteUserById);
 router.get('/user/profile', authenticate, getCurrentUser);
 router.patch('/user/profil/update', authenthicateAndCsrf, UpdateProfil); // pas besoin de récupèrer l'id (il est recuperé via les cookies)
 router.get('/users', getAllUsers);
-router.get('/users/:username', getUserByUsername);
+router.get('/users/search', getUserByUsername);
 
 export default router;
