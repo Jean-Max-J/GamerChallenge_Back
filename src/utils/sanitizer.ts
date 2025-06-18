@@ -4,33 +4,39 @@ export const sanitizer = (req: Request, _res: Response, next: NextFunction) => {
   if (req.body && typeof req.body === 'object') {
     sanitizeObject(req.body);
   }
-  if (req.query && typeof req.query === 'string') {
-    sanitizeString(req.query);
-  }
-  if (req.query && Array.isArray(req.query)) {
-    sanitizeArray(req.query);
+  if (req.query && typeof req.query === 'object') {
+    sanitizeObject(req.query as Record<string, string | string[]>);
   }
   next();
 };
 
-const sanitizeObject = (obj: Record<string, string>) => {
+// Fonction pour nettoyer un objet si c'est un string au format key/value ou un array
+const sanitizeObject = (obj: Record<string, string | string[]>) => {
   for (const key in obj) {
-    if (obj[key] && typeof obj[key] === 'string') {
-      if (obj[key] !== 'password' && obj[key] !== 'email') {
-        obj[key] = sanitizeString(obj[key]);
+    const value = obj[key];
+
+    if (typeof value === 'string') {
+      if (key !== 'password' && key !== 'email') {
+        obj[key] = sanitizeString(value);
       }
+    } else if (Array.isArray(value)) {
+      obj[key] = sanitizeArray(value);
     }
   }
+
   return obj;
 };
 
+// Fonction pour nettoyer une string
 const sanitizeString = (str: string) => {
   if (str !== 'password' && str !== 'email') {
+    console.log(str.trim().replace(/[<>"'`&]/g, ''));
     return str.trim().replace(/[<>"'`&]/g, '');
   }
   return str;
 };
 
+// Fonction pour nettoyer un array
 const sanitizeArray = (arr: string[]) => {
   return arr.map((item) => {
     if (item !== 'password' && item !== 'email') {

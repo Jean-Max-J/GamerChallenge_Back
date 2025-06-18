@@ -8,7 +8,8 @@
     "dev": "CHOKIDAR_USEPOLLING=true tsx watch src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "migrate": "tsx src/database/migrations/migration.ts",
-    "seed": "tsx src/database/seeders/data.ts"
+    "seed": "tsx src/database/seeders/data.ts",
+    "vitest": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -34,7 +35,7 @@
     "@types/cookie-parser": "^1.4.9",
     "@types/cors": "^2.8.19",
     "@types/dotenv": "^6.1.1",
-    "@types/express": "^5.0.2",
+    "@types/express": "^5.0.3",
     "@types/jsonwebtoken": "^9.0.9",
     "@types/node": "^22.15.30",
     "@types/nodemailer": "^6.4.17",
@@ -49,6 +50,6 @@
     "prettier": "^3.5.3",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
-    "vitest": "^3.2.1"
+    "vitest": "^3.2.4"
   }
 }
