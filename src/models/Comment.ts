@@ -1,7 +1,7 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../configs/sequelize';
 
-import { CommentAttributes } from '../@types/commentAttributes';
+import type { CommentAttributes } from '../@types/commentAttributes';
 
 export class Comment extends Model<CommentAttributes> implements CommentAttributes {
   // Déclaration des propriétés du modèle
@@ -17,6 +17,7 @@ export class Comment extends Model<CommentAttributes> implements CommentAttribut
 
 Comment.init(
   {
+<<<<<<< doc-swagger
     id: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -35,6 +36,26 @@ Comment.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
+=======
+      id: {
+          type: DataTypes.INTEGER,
+          primaryKey: true,
+          autoIncrement: true,
+          allowNull: false,
+      },
+      user_id: {
+          type: DataTypes.INTEGER,
+          allowNull: false,
+      },
+      challenge_id: {
+          type: DataTypes.INTEGER,
+          allowNull: false,
+      },
+      content: {
+          type: DataTypes.STRING,
+          allowNull: false,
+      },
+>>>>>>> main
   },
   {
     sequelize,

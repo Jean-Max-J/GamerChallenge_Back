@@ -3,6 +3,7 @@ import { commentController } from '../controllers/commentController';
 import { authenthicateAndCsrf } from '../../middlewares/auth';
 
 const router = Router();
+
 /**
  * POST /comments
  * @summary Add a comment
@@ -46,6 +47,7 @@ router.post('/comments', authenthicateAndCsrf, (req, res) => {
  * ]
  */
 router.get('/comments/:challenge_id', (req, res) => {
+
   commentController.getCommentsByChallenge(req, res).then();
 });
 
@@ -64,6 +66,7 @@ router.get('/comments/:challenge_id', (req, res) => {
 router.delete('/comments/:id', authenthicateAndCsrf, (req, res) => {
   commentController.deleteComment(req, res).then();
 });
+
 
 /**
  * PUT /comments/{id}
@@ -87,6 +90,7 @@ router.delete('/comments/:id', authenthicateAndCsrf, (req, res) => {
  * }
  */
 router.put('/comments/:id', authenthicateAndCsrf, (req, res) => {
+
   commentController.updateComment(req, res).then();
 });
 
