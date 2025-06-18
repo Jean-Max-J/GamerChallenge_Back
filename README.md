@@ -43,4 +43,8 @@ Pour une configuration de test simple et rapide, utiliser [ethereal](https://eth
 docker compose up
 ```
 
-renommer le docker-compose-db.yml en docker-compose.yml une fois que la db sera mise en place.
+## Utilisations de la doc Swagger
+
+Lancer le backend avec les étapes d'avant, puis dans le navigateur se rendre => [SUR CE LIEN](http://localhost:3000/docs/)
+
+ou sur ce fichier pour ceux qui prefere: => [ICI](./docs/endpoints.md)

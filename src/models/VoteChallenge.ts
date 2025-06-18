@@ -1,6 +1,6 @@
-import { DataTypes, Model } from "sequelize";
-import sequelize from "../configs/sequelize";
-import { VoteChallengeAttributes } from "../@types/voteChallengeAttributes";
+import { DataTypes, Model } from 'sequelize';
+import sequelize from '../configs/sequelize';
+import { VoteChallengeAttributes } from '../@types/voteChallengeAttributes';
 
 export class VoteChallenge
   extends Model<VoteChallengeAttributes>
@@ -26,26 +26,26 @@ VoteChallenge.init(
     user_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: "users", key: "id" },
+      references: { model: 'users', key: 'id' },
     },
     challenge_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      references: { model: "challenges", key: "id" },
-      field: "challenge_id", // correspondance avec la BDD
+      references: { model: 'challenges', key: 'id' },
+      field: 'challenge_id', // correspondance avec la BDD
     },
     dateVote: {
       type: DataTypes.DATE,
-      allowNull: false,
-      field: "date_vote",
+      allowNull: true,
+      field: 'date_vote',
     },
   },
   {
     sequelize,
-    tableName: "challenge_votes", // correspond à ta seed
-    modelName: "VoteChallenge",
+    tableName: 'challenge_votes', // correspond à ta seed
+    modelName: 'VoteChallenge',
     underscored: true,
-  }
+  },
 );
 
 export default VoteChallenge;

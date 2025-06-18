@@ -1,12 +1,11 @@
-import { DataTypes, Model } from "sequelize";
-import sequelize from "../configs/sequelize";
-import { ParticipationAttributes } from "../@types/participationAttributes";
+import { DataTypes, Model } from 'sequelize';
+import sequelize from '../configs/sequelize';
+import { ParticipationAttributes } from '../@types/participationAttributes';
 
 export class Participation
   extends Model<ParticipationAttributes>
   implements ParticipationAttributes
 {
-
   declare public id: number;
   declare public video_url: string;
   declare public description: string;
@@ -36,7 +35,7 @@ Participation.init(
     },
     dateSubmit: {
       type: DataTypes.DATE,
-      allowNull: false,
+      allowNull: true,
     },
     user_id: {
       type: DataTypes.INTEGER,
@@ -54,7 +53,7 @@ Participation.init(
     tableName: 'participations',
     modelName: 'Participation',
     underscored: true, // pour created_at / updated_at
-  }
+  },
 );
 
 export default Participation;
