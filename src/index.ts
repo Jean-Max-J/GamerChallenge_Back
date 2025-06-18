@@ -23,7 +23,7 @@ app.use(
     // à accéder à l'API
     origin: 'http://localhost:5173',
     //Les différentes méthodes autorisées pour les requêtes
-    methods: '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     //et les credentials pour les cookies etc...
     credentials: true,
   }),

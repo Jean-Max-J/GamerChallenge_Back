@@ -1,5 +1,5 @@
-import { UserToken } from "./userToken";
-import type {JwtPayload} from "jsonwebtoken";
+import { UserToken } from './userToken';
+import type { JwtPayload } from 'jsonwebtoken';
 
 // export interface reqUser extends JwtPayload, UserToken {}
 
