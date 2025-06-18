@@ -14,13 +14,19 @@ import { sendVerificationEmail } from '../services/nodemailer';
 export async function signUp(req: Request, res: Response): Promise<void> {
   try {
     // Forcer ts à considèrer req.body comme un objet contenant ces champs
-    const { username, firstname, lastname, email, password } = req.body as {
+    const { username, firstname, lastname, email, password, passwordConfirm } = req.body as {
       username: string;
       firstname: string;
       lastname: string;
       email: string;
       password: string;
+      passwordConfirm: string;
     };
+
+    if (password !== passwordConfirm) {
+      res.status(400).json({ message: 'Les mots de passe ne correspondent pas' });
+      return 
+    }
 
     // On vérifie que le mdp et l'email correspondent au schema
     const passwordValidation = passwordSchema.safeParse(password);
