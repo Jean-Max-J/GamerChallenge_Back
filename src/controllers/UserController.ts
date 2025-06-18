@@ -2,12 +2,10 @@
 // aux admins d'avoir la liste des users enregistrés
 
 import { Request, Response } from 'express';
-import User from '../models/User';
 import { UserAttributes } from '../@types/userAttributes';
-import Participation from '../models/Participation';
-import VoteParticipation from '../models/VoteParticipation';
 import { Op } from 'sequelize';
-import { Challenge, Game } from '../models/Associations';
+import { Challenge, Game, VoteParticipation, Participation, User } from '../models/Associations';
+import Follow from 'src/models/Follow';
 // import { logger } from "../lib/logger";
 
 //* ===================== User profile ==========================
@@ -26,7 +24,18 @@ export async function getCurrentUser(req: Request, res: Response): Promise<void>
     }
 
     const user = await User.findByPk(userId, {
-      attributes: { exclude: ['password'] },
+      attributes: {
+        exclude: ['password'],
+      },
+      include: [
+        {
+          association: 'followings',
+          attributes: ['id', 'username'],
+          through: { attributes: [] },
+        },
+        { model: Challenge },
+        { model: Participation },
+      ],
     });
 
     if (!user) {
@@ -146,6 +155,7 @@ export async function getUserByUsername(req: Request, res: Response): Promise<vo
           model: Participation,
           include: [{ model: VoteParticipation }, { model: Challenge, include: [{ model: Game }] }],
         },
+        { association: 'followings', attributes: ['id', 'username'], through: { attributes: [] } },
       ],
     });
 

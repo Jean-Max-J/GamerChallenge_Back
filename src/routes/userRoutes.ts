@@ -59,5 +59,14 @@ router.get('/users', getAllUsers);
  * @return {Array<UserAttributes>} 200 - Users matching the username
  */
 router.get('/users/search', getUserByUsername);
+/**
+ * GET /user/me
+ * @summary Get user info by user ID from cookie
+ * @tags User
+ * @security bearerAuth
+ * @return {UserAttributes} 200 - User info
+ * @return {object} 401 - Unauthorized
+ */
+router.get('/user/me', authenticate, getCurrentUser);
 
 export default router;

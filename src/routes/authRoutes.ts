@@ -44,7 +44,8 @@ router.post('/login', login);
  *   "lastname": "yourlastname"
  *   "email": "user@example.com",
  *   "password": "yourpassword",
- *   "username": "yourusername"
+ *   "username": "yourusername",
+ *   "passwordConfirm": "yourpassword"
  * }
  * @example response - 201 - application/json
  * {
