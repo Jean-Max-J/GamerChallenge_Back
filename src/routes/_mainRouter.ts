@@ -8,6 +8,7 @@ import participationRoutes from './participationRoutes';
 import userRoutes from './userRoutes';
 import commentRoutes from './commentRoutes';
 import searchRoutes from './searchRoutes';
+import followRoutes from './followRoutes';
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use(participationRoutes);
 router.use(userRoutes);
 router.use(commentRoutes);
 router.use(searchRoutes);
+router.use(followRoutes);
 
 export default router;

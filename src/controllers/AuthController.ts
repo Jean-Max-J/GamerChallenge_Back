@@ -25,7 +25,7 @@ export async function signUp(req: Request, res: Response): Promise<void> {
 
     if (password !== passwordConfirm) {
       res.status(400).json({ message: 'Les mots de passe ne correspondent pas' });
-      return 
+      return;
     }
 
     // On vérifie que le mdp et l'email correspondent au schema
@@ -34,13 +34,13 @@ export async function signUp(req: Request, res: Response): Promise<void> {
 
     if (!passwordValidation.success) {
       const messages = passwordValidation.error.errors.map((error) => error.message);
-      res.status(400).json({ messages });
+      res.status(400).json({ messages: 'Mot de passe invalide' });
       return;
     }
 
     if (!emailValidation.success) {
       const messages = emailValidation.error.errors.map((error) => error.message);
-      res.status(400).json({ messages });
+      res.status(400).json({ messages: 'Email invalide' });
       return;
     }
 
@@ -75,7 +75,7 @@ export async function signUp(req: Request, res: Response): Promise<void> {
   } catch (err: any) {
     console.error(err);
     // Erreur si la création ne se fait pas
-    res.status(400).json({ message: err.message });
+    res.status(400).json({ message: 'Un problème est survenu' });
     return;
   }
 }
@@ -168,7 +168,7 @@ export async function login(req: Request, res: Response): Promise<void> {
     const UserData = user.toJSON();
     delete (UserData as any).password; // ne pas renvoyer le mdp au client
 
-    res.json({ csrfToken, user: UserData });
+    res.json({ csrfToken, userId: UserData.id });
     return;
   } catch (err: any) {
     console.error(err);
