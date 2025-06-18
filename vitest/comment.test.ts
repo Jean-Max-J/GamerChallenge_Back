@@ -1,12 +1,11 @@
-// <reference types="vitest" />
-// <reference types="node" />
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { Mock } from 'vitest';
 import type { Request, Response } from 'express';
 import { commentController } from '../src/controllers/commentController';
 import Comment from '../src/models/Comment';
 import User from '../src/models/User';
 
-// Mocks
+// Mocks les models
 vi.mock('../src/models/Comment');
 vi.mock('../src/models/User');
 
@@ -38,7 +37,7 @@ describe('commentController', () => {
 
       // Mock de la fonction create
       const createdComment = { id: 1, content: 'Nice!' };
-      (Comment.create as unknown as vi.Mock).mockResolvedValue(createdComment);
+      (Comment.create as unknown as Mock).mockResolvedValue(createdComment);
 
       // Test de la fonction createComment
       await commentController.createComment(req, mockRes);
@@ -59,7 +58,7 @@ describe('commentController', () => {
       const mockComments = [{ id: 1, content: 'Cool', user: {} }];
 
       // Mock de la fonction findAll
-      (Comment.findAll as vi.Mock).mockResolvedValue(mockComments);
+      (Comment.findAll as unknown as Mock).mockResolvedValue(mockComments);
 
       // Test de la fonction getCommentsByChallenge
       await commentController.getCommentsByChallenge(req, mockRes);
@@ -78,7 +77,7 @@ describe('commentController', () => {
   describe('deleteComment', () => {
     it('should return 404 if comment not found', async () => {
       const req = { params: { id: '999' } } as unknown as Request;
-      (Comment.findByPk as vi.Mock).mockResolvedValue(null);
+      (Comment.findByPk as unknown as Mock).mockResolvedValue(null);
 
       // Test de la fonction deleteComment
       await commentController.deleteComment(req, mockRes);
@@ -90,7 +89,7 @@ describe('commentController', () => {
     it('should delete comment and return 204', async () => {
       const destroyMock = vi.fn();
       const req = { params: { id: '1' } } as unknown as Request;
-      (Comment.findByPk as vi.Mock).mockResolvedValue({ destroy: destroyMock });
+      (Comment.findByPk as unknown as Mock).mockResolvedValue({ destroy: destroyMock });
 
       // Test de la fonction deleteComment
       await commentController.deleteComment(req, mockRes);
@@ -103,7 +102,7 @@ describe('commentController', () => {
   describe('updateComment', () => {
     it('should return 404 if comment not found', async () => {
       const req = { params: { id: '1' }, body: { content: 'Updated' } } as unknown as Request;
-      (Comment.findByPk as vi.Mock).mockResolvedValue(null);
+      (Comment.findByPk as unknown as Mock).mockResolvedValue(null);
 
       // Test de la fonction updateComment
       await commentController.updateComment(req, mockRes);
@@ -121,7 +120,7 @@ describe('commentController', () => {
       const req = { params: { id: '1' }, body: { content: 'New content' } } as unknown as Request;
 
       // Mock de la fonction findByPk avec le commentaire créé
-      (Comment.findByPk as vi.Mock).mockResolvedValue(comment);
+      (Comment.findByPk as unknown as Mock).mockResolvedValue(comment);
 
       // Test de la fonction updateComment
       await commentController.updateComment(req, mockRes);

@@ -9,7 +9,7 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "migrate": "tsx src/database/migrations/migration.ts",
     "seed": "tsx src/database/seeders/data.ts",
-    "vitest": "vitest"
+    "vitest": "vitest --config vite.config.ts"
   },
   "keywords": [],
   "author": "",
