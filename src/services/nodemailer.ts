@@ -20,7 +20,7 @@ const transporter = nodemailer.createTransport({
 let lastActivationUrl: string | null = null;
 
 export const sendVerificationEmail = async (user: UserAttributes, verificationToken: string) => {
-  const verificationUrl = `${process.env.VERIFICATION_URL}/${verificationToken}`;
+  const verificationUrl = `${process.env.VERIFICATION_BASE_URL}/${verificationToken}`;
 
   // configuration du mail de vérification
   const mailOptions = {
@@ -40,7 +40,7 @@ export const sendVerificationEmail = async (user: UserAttributes, verificationTo
 
   // Si on est en mode test, on stocke le lien de vérification dans la variable lastActivationUrl
   if (process.env.ENABLE_TEST_ROUTE === 'true') {
-    lastActivationUrl = verificationUrl;
+    lastActivationUrl = `${process.env.TEST_VERIFICATION_BASE_URL}/${verificationToken}`;
   }
 };
 
@@ -57,7 +57,7 @@ export async function testLastActivationUrl(_req: Request, res: Response): Promi
 
   // Si on n'a pas d'email envoyé, on renvoie une erreur
   if (!lastActivationUrl) {
-    res.status(404).send('No email found');
+    res.status(404).send('No activation URL found');
     return;
   }
 
