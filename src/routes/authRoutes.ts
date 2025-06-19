@@ -7,6 +7,7 @@ import {
   activateAccount,
   logout,
 } from '../controllers/AuthController';
+import { testLastActivationEmail } from '../services/nodemailer';
 import { sanitizer } from '../utils/sanitizer';
 
 const router = express.Router();
@@ -104,5 +105,9 @@ router.get('/verify/:token', activateAccount);
  * }
  */
 router.post('/refreshToken', refreshAccessToken);
+
+if (process.env.ENABLE_TEST_ROUTE === 'true') {
+  router.get('/test/lastActivationEmail', testLastActivationEmail);
+}
 
 export default router;

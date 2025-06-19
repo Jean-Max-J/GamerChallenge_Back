@@ -10,6 +10,9 @@ services:
       - ./.env
     depends_on:
       - database
+    environment:
+      - ENABLE_TEST_ROUTE=true
+      - TEST_SECRET=secret
     ports:
       - "3000:3000"
 
