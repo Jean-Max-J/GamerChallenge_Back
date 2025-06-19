@@ -10,6 +10,8 @@ services:
       - ./.env
     depends_on:
       - database
+    environment:
+      - ENABLE_TEST_ROUTE=true
     ports:
       - "3000:3000"
 
