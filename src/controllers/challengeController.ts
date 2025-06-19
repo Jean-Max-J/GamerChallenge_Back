@@ -48,13 +48,19 @@ export const getAllChallenges = async (_req: Request, res: Response) => {
 export const getChallengeById = async (req: Request, res: Response): Promise<void> => {
   try {
     const id = req.params.id;
+
+    if (!id) {
+      res.status(404).json('Challenge introuvable');
+      return;
+    }
+
     const challenge = await Challenge.findByPk(id?.toString(), {
       include: [
         { model: User },
         { model: Game },
         { model: Participation, include: [{ model: VoteParticipation }, { model: User }] },
         { model: VoteChallenge },
-        { model: Comment, include: { model: User, attributes: ['username'] } },
+        { model: Comment, include: [{ model: User, attributes: ['username'] }] },
       ],
     });
     if (!challenge) {
