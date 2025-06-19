@@ -6,6 +6,12 @@ const voteParticipationController = {
   async createVote(req: Request, res: Response) {
     try {
       const { user_id, participation_id, date_vote } = req.body;
+      const existingVote = await VoteParticipation.findOne({ where: { user_id, participation_id } });
+      if (existingVote) {
+         res.status(400).json({ message: "Vous avez déjà voté pour cette run." });
+         return
+      }
+
 
       const newVote = await VoteParticipation.create({
         user_id,
@@ -14,7 +20,11 @@ const voteParticipationController = {
       });
 
       res.status(201).json(newVote);
-    } catch (error) {
+    } catch (error: any) {
+      if (error.name === 'SequelizeUniqueConstraintError') {
+         res.status(400).json({ message: "Vous avez déjà voté pour cette participation." });
+         return
+      }
       res.status(500).json({ message: 'Erreur lors de la création', error });
     }
   },
