@@ -5,7 +5,7 @@ import { Request, Response } from 'express';
 import { UserAttributes } from '../@types/userAttributes';
 import { Op } from 'sequelize';
 import { Challenge, Game, VoteParticipation, Participation, User } from '../models/Associations';
-import Follow from 'src/models/Follow';
+
 // import { logger } from "../lib/logger";
 
 //* ===================== User profile ==========================
