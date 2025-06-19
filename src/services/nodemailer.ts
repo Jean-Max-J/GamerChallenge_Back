@@ -1,6 +1,5 @@
 import dotenv from 'dotenv';
 import nodemailer from 'nodemailer';
-import SMTPTransport from 'nodemailer/lib/smtp-transport';
 import type { UserAttributes } from '../@types/userAttributes';
 import type { Request, Response } from 'express';
 dotenv.config();
