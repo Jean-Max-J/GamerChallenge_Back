@@ -11,8 +11,27 @@ export const voteChallenge = async (req: Request, res: Response) => {
     const vote = await VoteChallenge.create({ user_id, challenge_id } as VoteChallengeAttributes);
 
     res.status(201).json(vote);
-  } catch (error) {
+  } catch (error:any) {
+    if(error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(400).json({ error: "Vous avez déjà voté pour ce challenge." })
+    }
     res.status(500).json({ error: (error as Error).message });
+};
+}
+
+export const submiteVote = async (req: Request, res: Response) => {
+  try {
+    const { challenge_id } = req.body;
+    const user_id = req.userId;
+
+    const submitVote = await VoteChallenge.create({ user_id, challenge_id } as VoteChallengeAttributes);
+
+    return res.status(201).json({ message: "Vote enregistré !", vote: submitVote });
+  } catch (error: any) {
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return res.status(400).json({ message: "Vous avez déjà voté pour ce challenge." });
+    }
+    return res.status(500).json({ message: error.message });
   }
 };
 
@@ -31,3 +50,5 @@ export const getAllVotesChallenge = async (_req: Request, res: Response) => {
     res.status(500).json({ error: (error as Error).message });
   }
 };
+
+

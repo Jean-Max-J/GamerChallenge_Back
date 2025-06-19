@@ -57,8 +57,8 @@ try {
     res.status(404).json({ message: "Challenge not found"});
     return;
   }
-
-  res.status(200).json(challenge);
+  const votesCount = await VoteChallenge.count({ where: { challenge_id: challenge.id } });
+   res.status(200).json({ ...challenge.toJSON(), votes: votesCount });
 } catch (error) {
   res.status(500).json({error: (error as Error).message});
 

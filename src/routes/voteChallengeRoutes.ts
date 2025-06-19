@@ -1,8 +1,12 @@
 import { Router } from 'express';
-import { voteChallenge, getAllVotesChallenge } from '../controllers/voteChallengeController';
+import { voteChallenge, getAllVotesChallenge,submitVote } from '../controllers/voteChallengeController';
 import { sanitizer } from '../utils/sanitizer';
 
 const router = Router();
+const { authenticate } = require('../middlewares/auth');
+
+router.get('/:challengeId', voteController.getVotesForChallenge);
+// ...existing code...
 
 /**
  * POST /voteChallenge
@@ -12,7 +16,7 @@ const router = Router();
  * @return {VoteChallengeAttributes} 201 - Vote successfully created
  * @return {object} 400 - Invalid input data
  */
-router.post('/voteChallenge', sanitizer, voteChallenge);
+router.post('/voteChallenge',authenticate, submitVote, sanitizer, voteChallenge);
 
 /**
  * GET /getvoteChallenge
@@ -20,6 +24,6 @@ router.post('/voteChallenge', sanitizer, voteChallenge);
  * @tags VoteChallenge
  * @return {Array<VoteChallengeAttributes>} 200 - List of votes
  */
-router.get('/getvoteChallenge', getAllVotesChallenge);
+router.get('/:challengeId', getAllVotesChallenge);
 
 export default router;
