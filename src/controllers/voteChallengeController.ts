@@ -4,22 +4,6 @@ import { VoteChallengeAttributes } from "../@types/voteChallengeAttributes";
 
 
 // Créer un vote pour un challenge
-export const voteChallenge = async (req: Request, res: Response) => {
-  try {
-    const { user_id, challenge_id } = req.body;
-
-    const vote = await VoteChallenge.create({ user_id, challenge_id } as VoteChallengeAttributes);
-
-    res.status(201).json(vote);
-  } catch (error:any) {
-    if(error.name === 'SequelizeUniqueConstraintError') {
-       res.status(400).json({ error: "Vous avez déjà voté pour ce challenge." })
-       return
-    }
-    res.status(500).json({ error: (error as Error).message });
-};
-}
-
 export const submiteVote = async (req: Request, res: Response) => {
   try {
     const { challenge_id } = req.body;

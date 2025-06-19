@@ -26,6 +26,8 @@ router.post('/voteChallenge',authenticate, sanitizer, submiteVote);
  * @tags VoteChallenge
  * @return {Array<VoteChallengeAttributes>} 200 - List of votes
  */
+
 router.get('/:challengeId', getAllVotesChallenge);
+router.get('/votes/:challengeId', getAllVotesChallenge);
 
 export default router;
