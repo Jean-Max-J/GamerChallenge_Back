@@ -9,7 +9,8 @@ import userRoutes from './userRoutes';
 import commentRoutes from './commentRoutes';
 import searchRoutes from './searchRoutes';
 import followRoutes from './followRoutes';
-import voteChallengeRoutes from './voteChallengeRoutes'
+import voteChallengeRoutes from './voteChallengeRoutes';
+import voteParticipationRoutes from './voteParticipationRoutes';
 
 const router = Router();
 
@@ -21,6 +22,7 @@ router.use(userRoutes);
 router.use(commentRoutes);
 router.use(searchRoutes);
 router.use(followRoutes);
-router.use(voteChallengeRoutes)
+router.use(voteChallengeRoutes);
+router.use(voteParticipationRoutes);
 
 export default router;
