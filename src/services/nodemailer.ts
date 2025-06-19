@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
 });
 
 // On stocke le dernier email envoyé pour les tests dans cette variable
-let lastActivationEmail: string | null = null;
+let lastActivationUrl: string | null = null;
 
 export const sendVerificationEmail = async (user: UserAttributes, verificationToken: string) => {
   const verificationUrl = `${process.env.VERIFICATION_URL}/${verificationToken}`;
@@ -36,38 +36,30 @@ export const sendVerificationEmail = async (user: UserAttributes, verificationTo
     `,
   };
 
-  // Envoi du mail de vérification et stockage de l'email envoyé pour les tests
-  const info: SMTPTransport.SentMessageInfo = await transporter.sendMail(mailOptions);
+  await transporter.sendMail(mailOptions);
 
-  // Si on est en mode test, on stocke l'email envoyé dans la variable lastActivationEmail
-  if (process.env.NODE_ENV === 'test') {
-    lastActivationEmail = nodemailer.getTestMessageUrl(info) || null;
+  // Si on est en mode test, on stocke le lien de vérification dans la variable lastActivationUrl
+  if (process.env.ENABLE_TEST_ROUTE === 'true') {
+    lastActivationUrl = verificationUrl;
   }
 };
 
 export default transporter;
 
 // fonction pour tester le dernier email envoyé placé dans le fichier nodemailer.ts car
-// on a besoin de la variable lastActivationEmail
-export async function testLastActivationEmail(req: Request, res: Response): Promise<void> {
+// on a besoin de la variable lastActivationUrl
+export async function testLastActivationUrl(_req: Request, res: Response): Promise<void> {
+  // Si on est pas en mode test, on renvoie une erreur
   if (process.env.ENABLE_TEST_ROUTE !== 'true') {
     res.status(403).send('Forbidden');
     return;
   }
 
-  if (!lastActivationEmail) {
+  // Si on n'a pas d'email envoyé, on renvoie une erreur
+  if (!lastActivationUrl) {
     res.status(404).send('No email found');
     return;
   }
 
-  const html = await fetch(lastActivationEmail).then((r) => r.text());
-  const match = html.match(/href="(https?:\/\/[^"]+)"/);
-  const activationLink = match?.[1];
-
-  if (!activationLink) {
-    res.status(500).send('Activation link not found');
-    return;
-  }
-
-  res.json({ url: activationLink });
+  res.json({ url: lastActivationUrl });
 }
