@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {  getAllVotesChallenge, submiteVote, } from '../controllers/voteChallengeController';
+import {  getAllVotesChallenge, submiteVote } from '../controllers/voteChallengeController';
 import {getChallengeById} from '../controllers/challengeController'
 import { sanitizer } from '../utils/sanitizer';
 import {authenticate} from '../../middlewares/auth'
