@@ -1,37 +1,36 @@
 import express from 'express';
 import sequelize from './configs/sequelize'; // ✅ ton fichier de config Sequelize
 import dotenv from 'dotenv';
-import routerChallenges from './routes/challengeRoutes';
 import cors from 'cors';
-import GamesRoutes from './routes/GamesRoutes'; // ✅ ton fichier de routes
-import authRoutes from './routes/authRoutes';
-import participationRoutes from './routes/participationRoutes';
+import cookieParser from 'cookie-parser';
+import mainRouter from './routes/_mainRouter';
+import { buildSwaggerConfig } from './configs/swagger.conf';
+import expressJSDocSwagger from 'express-jsdoc-swagger';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // on initialise CORS
-app.use(cors({
-  //Origin lui donner le site autorisés
-  // à accéder à l'API
-   //"origin": "*",
-  "origin": 'http://localhost:5173',
-  //Les différentes méthodes autorisées pour les requêtes
-  "methods": "*",
-  //et les credentials pour les cookies etc...
-  credentials: true,
-}));
+app.use(
+  cors({
+    //Origin lui donnée le site autorisés
+    // à accéder à l'API
+    origin: 'http://localhost:5173',
+    //Les différentes méthodes autorisées pour les requêtes
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    //et les credentials pour les cookies etc...
+    credentials: true,
+  }),
+);
 
-app.use(authRoutes)
-app.use(routerChallenges)
-app.use(GamesRoutes)
-app.use(participationRoutes)
+//* Toutes les routes sont appelé dans mainRouter pour garder le index.ts le plus propre possible !
+app.use(mainRouter);
 
 app.listen(Number(PORT), async () => {
   try {
@@ -42,6 +41,6 @@ app.listen(Number(PORT), async () => {
   } catch (error) {
     console.error('Erreur : Pas de connexion :', error);
   }
-
+  expressJSDocSwagger(app)(buildSwaggerConfig());
   console.log(`Server running ✅ at http://localhost:${PORT}`);
 });

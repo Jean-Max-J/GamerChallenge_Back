@@ -93,4 +93,5 @@ CREATE TABLE game_platforms (
   PRIMARY KEY (gameId, plateformeId)
 );
 
+
 COMMIT;

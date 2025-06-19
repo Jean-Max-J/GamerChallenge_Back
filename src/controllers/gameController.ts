@@ -90,6 +90,8 @@ import { Participation, User, VoteChallenge } from '../models/Associations';
          return
       }
 
+      await Game.update({name, synopsis, release_date, editor, developper}, {where: { id : gameId}})
+      
       game.name = name;
       game.synopsis = synopsis;
       game.release_date = release_date;

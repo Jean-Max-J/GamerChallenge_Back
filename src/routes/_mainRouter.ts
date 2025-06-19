@@ -1,0 +1,24 @@
+// * Ici on regroupe toutes les routes pour garder le index.ts
+// le "_" en debut de nom de fichier sert a le garder tout en haut de l'arborescence
+import { Router } from 'express';
+import authRoutes from './authRoutes';
+import routerChallenges from './challengeRoutes';
+import GamesRoutes from './GamesRoutes';
+import participationRoutes from './participationRoutes';
+import userRoutes from './userRoutes';
+import commentRoutes from './commentRoutes';
+import searchRoutes from './searchRoutes';
+import followRoutes from './followRoutes';
+
+const router = Router();
+
+router.use(authRoutes);
+router.use(routerChallenges);
+router.use(GamesRoutes);
+router.use(participationRoutes);
+router.use(userRoutes);
+router.use(commentRoutes);
+router.use(searchRoutes);
+router.use(followRoutes);
+
+export default router;
