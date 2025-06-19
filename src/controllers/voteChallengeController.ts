@@ -9,6 +9,10 @@ export const submiteVote = async (req: Request, res: Response) => {
     const { challenge_id } = req.body;
     const user_id = req.userId;
 
+    if (user_id === undefined || !user_id) {
+      res.status(401).json({ message: "Vous devez vous connecter pour pouvoir voter."});
+    }
+
     const existingVote = await VoteChallenge.findOne({ where: { user_id, challenge_id } });
     if (existingVote) {
       res.status(400).json({ message: "Vous avez déjà voté pour ce challenge." });
