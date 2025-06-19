@@ -5,8 +5,8 @@ import { Challenge, User, Game, Participation, VoteChallenge, VoteParticipation 
 
 export const createChallenge = async (req: Request, res: Response) => {
   try {
-    const {title, description, game_id, rules} = req.body;
-    const user_id = req.userId!;
+    const {title, description, game_id, rules, user_id} = req.body;
+    console.log("user_id", user_id);
     const newChallenge = await Challenge.create({
       title,
       description,
