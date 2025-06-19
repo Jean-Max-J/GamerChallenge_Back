@@ -25,6 +25,10 @@ Participation.belongsTo(User, { foreignKey: 'user_id' });
 User.hasMany(Comment, { foreignKey: 'user_id' });
 Comment.belongsTo(User, { foreignKey: 'user_id' });
 
+// === Relation 1-N : Un défi reçoit plusieurs commentaires ===
+Challenge.hasMany(Comment, { foreignKey: 'challenge_id' });
+Comment.belongsTo(Challenge, { foreignKey: 'challenge_id' });
+
 // === Relation 1-N : Un utilisateur vote pour plusieurs défis ===
 User.hasMany(VoteChallenge, { foreignKey: 'user_id' });
 VoteChallenge.belongsTo(User, { foreignKey: 'user_id' });
@@ -87,4 +91,14 @@ User.belongsToMany(User, {
 });
 // ==========================================================================
 
-export { Challenge, Game, Genre, Participation, Platform, User, VoteChallenge, VoteParticipation };
+export {
+  Challenge,
+  Game,
+  Genre,
+  Participation,
+  Platform,
+  User,
+  VoteChallenge,
+  VoteParticipation,
+  Comment,
+};
