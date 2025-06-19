@@ -48,3 +48,9 @@ docker compose up
 Lancer le backend avec les étapes d'avant, puis dans le navigateur se rendre => [SUR CE LIEN](http://localhost:3000/docs/)
 
 ou sur ce fichier pour ceux qui prefere: => [ICI](./docs/endpoints.md)
+
+## Utilisation de vitest
+
+```bash
+npm run vitest
+```
