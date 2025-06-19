@@ -27,12 +27,15 @@ export const submiteVote = async (req: Request, res: Response) => {
 
     const submitVote = await VoteChallenge.create({ user_id, challenge_id } as VoteChallengeAttributes);
 
-    return res.status(201).json({ message: "Vote enregistré !", vote: submitVote });
+     res.status(201).json({ message: "Vote enregistré !", vote: submitVote });
+     return
   } catch (error: any) {
     if (error.name === 'SequelizeUniqueConstraintError') {
-      return res.status(400).json({ message: "Vous avez déjà voté pour ce challenge." });
+       res.status(400).json({ message: "Vous avez déjà voté pour ce challenge." });
+       return
     }
-    return res.status(500).json({ message: error.message });
+     res.status(500).json({ message: error.message });
+     return
   }
 };
 
