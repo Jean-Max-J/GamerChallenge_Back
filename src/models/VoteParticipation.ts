@@ -9,7 +9,6 @@ export class VoteParticipation
   declare public id: number;
   declare public user_id: number;
   declare public participation_id: number;
-  declare public date_vote: Date;
   declare public readonly createdAt: Date;
   declare public readonly updatedAt: Date;
 }
