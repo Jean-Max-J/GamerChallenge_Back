@@ -13,7 +13,8 @@ export const voteChallenge = async (req: Request, res: Response) => {
     res.status(201).json(vote);
   } catch (error:any) {
     if(error.name === 'SequelizeUniqueConstraintError') {
-      return res.status(400).json({ error: "Vous avez déjà voté pour ce challenge." })
+       res.status(400).json({ error: "Vous avez déjà voté pour ce challenge." })
+       return
     }
     res.status(500).json({ error: (error as Error).message });
 };
