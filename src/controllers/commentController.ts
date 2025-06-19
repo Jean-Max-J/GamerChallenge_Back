@@ -5,7 +5,8 @@ import User from '../models/User';
 const commentController = {
   async createComment(req: Request, res: Response) {
     try {
-      const { user_id, challenge_id, content } = req.body;
+      const user_id = req.userId;
+      const { challenge_id, content } = req.body;
       if (!user_id || !challenge_id || !content) {
         return res.status(400).json({ message: 'Champs manquants' });
       }
