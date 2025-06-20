@@ -3,7 +3,7 @@ import { Participation, User, Challenge, VoteParticipation, Game } from '../mode
 import { ParticipationAttributes } from '../@types/participationAttributes';
 
 // Créer une participation
-export const createParticipation = async (req: Request, res: Response) => {
+export const createParticipation = async (req: Request, res: Response): Promise<void> => {
   try {
     const { video_url, challenge_id } = req.body;
     const user_id = req.userId;
@@ -14,20 +14,23 @@ export const createParticipation = async (req: Request, res: Response) => {
 
     // Vérification des champs obligatoires
     if (!video_url || !user_id || !challenge_id) {
-      return res.status(400).json({
+      res.status(400).json({
         error: 'Champs manquants : video_url, user_id, challenge_id sont requis.',
       });
+      return;
     }
 
     // Vérification (optionnelle mais recommandée) : l'utilisateur et le challenge existent-ils ?
     const user = await User.findByPk(user_id);
     if (!user) {
-      return res.status(404).json({ error: 'Utilisateur introuvable.' });
+      res.status(404).json({ error: 'Utilisateur introuvable.' });
+      return;
     }
 
     const challenge = await Challenge.findByPk(challenge_id);
     if (!challenge) {
-      return res.status(404).json({ error: 'Challenge introuvable.' });
+      res.status(404).json({ error: 'Challenge introuvable.' });
+      return;
     }
 
     // Création de la participation
@@ -67,9 +70,9 @@ export const getAllParticipations = async (req: Request, res: Response) => {
   }
 };
 
-export const getParticipationById = async (_req: Request, res: Response): Promise<void> => {
+export const getParticipationById = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { id } = _req.params;
+    const { id } = req.params;
     const participation = await Participation.findByPk(id, {
       include: { model: Challenge, include: [{ model: Game }] },
     });
