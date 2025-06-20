@@ -9,10 +9,15 @@ import {
   Comment,
 } from '../models/Associations';
 
-export const createChallenge = async (req: Request, res: Response) => {
+export const createChallenge = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { title, description, user_id, game_id, rules } = req.body;
+    const { title, description, game_id, rules } = req.body;
+    const user_id = req.userId;
 
+    if (!user_id) {
+      res.status(500).json('User introuvable');
+      return;
+    }
     const newChallenge = await Challenge.create({
       title,
       description,
@@ -24,8 +29,10 @@ export const createChallenge = async (req: Request, res: Response) => {
     });
 
     res.status(201).json(newChallenge);
+    return;
   } catch (error) {
     res.status(500).json({ error: (error as Error).message });
+    return;
   }
 };
 
