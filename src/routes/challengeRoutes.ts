@@ -7,6 +7,7 @@ import {
   deleteChallenge,
 } from '../controllers/challengeController';
 import { sanitizer } from '../utils/sanitizer';
+import { authenthicateAndCsrf } from '../../middlewares/auth';
 
 const router = Router();
 
@@ -37,7 +38,7 @@ const router = Router();
  *   "game_id": "3"
  * }
  */
-router.post('/challenges/create', sanitizer, createChallenge);
+router.post('/challenges/create', authenthicateAndCsrf, sanitizer, createChallenge);
 
 /**
  * GET /challenges
