@@ -5,7 +5,6 @@ import Genre from '../models/Genre';
 import Platform from '../models/Platform';
 import Challenge from '../models/Challenge';
 import { Participation, User, VoteChallenge } from '../models/Associations';
-import passwordSchema from 'src/schemas/password.schema';
 import { Op, Sequelize } from 'sequelize';
 
 const GameController = {
