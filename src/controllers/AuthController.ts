@@ -272,7 +272,8 @@ export async function forgotPassword(req: Request, res: Response) {
     const user = await User.findOne({ where: { email } });
     // On vérifie que l'utilisateur existe
     if (!user) {
-      res.status(404).json({ message: 'Utilisateur non trouvé' });
+      // On met un code 200 pour éviter les attaques par force brute
+      res.status(200).json({ message: 'Utilisateur non trouvé' });
       return;
     }
     // On génère un token de reinitialisation
