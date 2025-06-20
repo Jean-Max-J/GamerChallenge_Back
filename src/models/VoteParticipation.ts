@@ -9,7 +9,8 @@ export class VoteParticipation
   declare public id: number;
   declare public user_id: number;
   declare public participation_id: number;
-  declare public date_vote: Date;
+  declare public readonly createdAt: Date;
+  declare public readonly updatedAt: Date;
 }
 
 VoteParticipation.init(
@@ -31,11 +32,6 @@ VoteParticipation.init(
       allowNull: false,
       references: { model: 'participations', key: 'id' },
       field: 'participation_id',
-    },
-    date_vote: {
-      type: DataTypes.DATE,
-      allowNull: true,
-      field: 'date_vote',
     },
   },
   {

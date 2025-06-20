@@ -5,32 +5,8 @@ import { ParticipationAttributes } from '../@types/participationAttributes';
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response) => {
   try {
-    const { video_url, challenge_id } = req.body;
-    const user_id = req.userId;
+    const { video_url, user_id, challenge_id } = req.body;
 
-    if (!user_id) {
-      return;
-    }
-
-    // Vérification des champs obligatoires
-    if (!video_url || !user_id || !challenge_id) {
-      return res.status(400).json({
-        error: 'Champs manquants : video_url, user_id, challenge_id sont requis.',
-      });
-    }
-
-    // Vérification (optionnelle mais recommandée) : l'utilisateur et le challenge existent-ils ?
-    const user = await User.findByPk(user_id);
-    if (!user) {
-      return res.status(404).json({ error: 'Utilisateur introuvable.' });
-    }
-
-    const challenge = await Challenge.findByPk(challenge_id);
-    if (!challenge) {
-      return res.status(404).json({ error: 'Challenge introuvable.' });
-    }
-
-    // Création de la participation
     const participation = await Participation.create({
       video_url,
       user_id,
