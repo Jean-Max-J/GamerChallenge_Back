@@ -15,7 +15,8 @@ export const createChallenge = async (req: Request, res: Response): Promise<void
     const user_id = req.userId;
 
     if (!user_id) {
-      return res.status(500).json('User introuvable');
+      res.status(500).json('User introuvable');
+      return;
     }
     const newChallenge = await Challenge.create({
       title,
