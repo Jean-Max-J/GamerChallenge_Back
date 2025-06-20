@@ -8,7 +8,7 @@ import User from '../models/User';
 import crypto from 'crypto';
 import passwordSchema from '../schemas/password.schema';
 import emailSchema from '../schemas/email.schema';
-import { sendVerificationEmail } from '../services/nodemailer';
+import { sendVerificationEmail, sendPasswordResetEmail } from '../services/nodemailer';
 
 //* ===================== Créer un compte ==========================
 export async function signUp(req: Request, res: Response): Promise<void> {
@@ -34,13 +34,13 @@ export async function signUp(req: Request, res: Response): Promise<void> {
 
     if (!passwordValidation.success) {
       const messages = passwordValidation.error.errors.map((error) => error.message);
-      res.status(400).json({ messages: 'Mot de passe invalide' });
+      res.status(400).json({ messages });
       return;
     }
 
     if (!emailValidation.success) {
       const messages = emailValidation.error.errors.map((error) => error.message);
-      res.status(400).json({ messages: 'Email invalide' });
+      res.status(400).json({ messages });
       return;
     }
 
@@ -233,16 +233,110 @@ export async function logout(_req: Request, res: Response): Promise<void> {
 export async function activateAccount(req: Request, res: Response) {
   try {
     const { token } = req.params;
+    // On récupère l'utilisateur avec le token de vérification
     const user = await User.findOne({ where: { verificationToken: token } });
     if (!user) {
-      res.status(404).json({ message: 'Token invalide' });
+      res.status(404).json({ message: 'Token invalide', status: 404 });
       return;
     }
-    user.is_verified = true;
-    user.verificationToken = '';
+    // On vérifie que le compte n'est pas déjà activé
+    if (user.is_verified) {
+      res.status(400).json({ message: 'Compte déjà activé', status: 400 });
+      return;
+    }
+    // On met à jour le compte, on met is_verified à true et on vide le verificationToken
+    const updatedUser = await User.update(
+      { is_verified: true, verificationToken: '' },
+      { where: { id: user.id } },
+    );
+    // On vérifie que le compte a bien été activé
+    if (!updatedUser) {
+      res.status(400).json({ message: "Impossible d'activer le compte", status: 400 });
+      return;
+    }
+    // On envoie un message de confirmation
+    res.status(200).json({ message: 'Votre compte est activé !', status: 200 });
+    return;
+  } catch (err: any) {
+    console.error(err);
+    res.status(500).json({ message: 'Erreur serveur', status: 500 });
+    return;
+  }
+}
 
-    await user.save();
-    res.status(200).json({ message: 'Votre compte est activé !' });
+//* ===================== Gestion de l'oubli du mot de passe ==========================
+export async function forgotPassword(req: Request, res: Response) {
+  try {
+    const { email } = req.body as { email: string };
+    // On récupère l'utilisateur avec l'email
+    const user = await User.findOne({ where: { email } });
+    // On vérifie que l'utilisateur existe
+    if (!user) {
+      res.status(404).json({ message: 'Utilisateur non trouvé' });
+      return;
+    }
+    // On génère un token de reinitialisation
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    // On met à jour le compte, on met resetToken et on met resetTokenExpiry à la date actuelle + 1h
+    await User.update(
+      { resetToken, resetTokenExpiry: new Date(Date.now() + 3600000) },
+      { where: { id: user.id } },
+    );
+
+    // On envoie un email de reinitialisation
+    await sendPasswordResetEmail(user, resetToken);
+    res.status(200).json({ message: 'Email de reinitialisation envoyé' });
+    return;
+  } catch (err: any) {
+    console.error(err);
+    res.status(500).json({ message: 'Erreur serveur' });
+    return;
+  }
+}
+
+//* ===================== Gestion de la reinitialisation du mot de passe ==========================
+export async function resetPassword(req: Request, res: Response) {
+  try {
+    const { token } = req.params;
+    // On récupère l'utilisateur avec le token de reinitialisation
+    const user = await User.findOne({ where: { resetToken: token } });
+    const currentDate = new Date();
+    // On vérifie que l'utilisateur existe
+    if (!user) {
+      res.status(404).json({ message: 'Impossible de reinitialiser le mot de passe' });
+      return;
+    }
+
+    // On vérifie que le token n'est pas expiré
+    if (user.resetTokenExpiry && currentDate > user.resetTokenExpiry) {
+      await User.update(
+        { resetToken: '', resetTokenExpiry: undefined },
+        { where: { id: user.id } },
+      );
+
+      res.status(400).json({ message: 'Le lien de reinitialisation a expiré' });
+      return;
+    }
+
+    const { password } = req.body as { password: string };
+    // On vérifie que le mot de passe est valide
+    const passwordValidation = passwordSchema.safeParse(password);
+
+    if (!passwordValidation.success) {
+      const messages = passwordValidation.error.errors.map((error) => error.message);
+      res.status(400).json({ messages });
+      return;
+    }
+
+    // On hash le mot de passe
+    const hashedPassword = await argon2.hash(password);
+    // On met à jour le compte, on met le mot de passe hashé et on vide le resetToken et le resetTokenExpiry
+    await User.update(
+      { password: hashedPassword, resetToken: '', resetTokenExpiry: undefined },
+      { where: { id: user.id } },
+    );
+    // On envoie un message de confirmation
+    res.status(200).json({ message: 'Mot de passe reinitialisé', status: 200 });
     return;
   } catch (err: any) {
     console.error(err);

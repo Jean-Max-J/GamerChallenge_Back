@@ -6,6 +6,8 @@ import {
   signUp,
   activateAccount,
   logout,
+  forgotPassword,
+  resetPassword,
 } from '../controllers/AuthController';
 import { testLastActivationUrl } from '../services/nodemailer';
 import { sanitizer } from '../utils/sanitizer';
@@ -109,5 +111,9 @@ router.post('/refreshToken', refreshAccessToken);
 if (process.env.ENABLE_TEST_ROUTE === 'true') {
   router.get('/test/lastActivationUrl', testLastActivationUrl);
 }
+
+router.post('/forgot-password', forgotPassword);
+
+router.post('/reset-password/:token', resetPassword);
 
 export default router;
