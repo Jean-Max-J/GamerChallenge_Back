@@ -17,6 +17,7 @@ const transporter = nodemailer.createTransport({
 
 // On stocke le dernier email envoyé pour les tests dans cette variable
 let lastActivationUrl: string | null = null;
+let lastResetUrl: string | null = null;
 
 export const sendVerificationEmail = async (user: UserAttributes, verificationToken: string) => {
   const verificationUrl = `${process.env.VERIFICATION_BASE_URL}/${verificationToken}`;
@@ -40,6 +41,31 @@ export const sendVerificationEmail = async (user: UserAttributes, verificationTo
   // Si on est en mode test, on stocke le lien de vérification dans la variable lastActivationUrl
   if (process.env.ENABLE_TEST_ROUTE === 'true') {
     lastActivationUrl = `${process.env.TEST_VERIFICATION_BASE_URL}/${verificationToken}`;
+  }
+};
+
+export const sendPasswordResetEmail = async (user: UserAttributes, resetToken: string) => {
+  const resetUrl = `${process.env.RESET_PASSWORD_BASE_URL}/${resetToken}`;
+
+  // configuration du mail de réinitialisation de mot de passe
+  const mailOptions = {
+    from: `GamerChallenges <${process.env.EMAIL_FROM_ADDRESS}>`,
+    to: user.email,
+    subject: 'Réinitialisation de votre mot de passe',
+    html: `
+      <p>Bonjour ${user.firstname},</p>
+      <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
+      <p>Veuillez cliquer sur le lien ci-dessous pour réinitialiser votre mot de passe :</p>
+      <a href="${resetUrl}">Réinitialiser mon mot de passe</a>
+      <p>Ce lien expirera dans 24 heures.</p>
+    `,
+  };
+
+  await transporter.sendMail(mailOptions);
+
+  // Si on est en mode test, on stocke le lien de réinitialisation dans la variable lastResetUrl
+  if (process.env.ENABLE_TEST_ROUTE === 'true') {
+    lastResetUrl = `${process.env.TEST_RESET_PASSWORD_BASE_URL}/${resetToken}`;
   }
 };
 

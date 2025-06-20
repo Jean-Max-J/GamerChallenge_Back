@@ -1,11 +1,8 @@
-import { DataTypes, Model } from "sequelize";
-import sequelize from "../configs/sequelize";
-import { UserAttributes } from "../@types/userAttributes";
+import { DataTypes, Model } from 'sequelize';
+import sequelize from '../configs/sequelize';
+import { UserAttributes } from '../@types/userAttributes';
 
-export class User
-  extends Model<UserAttributes>
-  implements UserAttributes
-{
+export class User extends Model<UserAttributes> implements UserAttributes {
   declare public id: number;
   declare public username: string;
   declare public firstname: string;
@@ -14,6 +11,8 @@ export class User
   declare public avatar: string;
   declare public is_verified: boolean;
   declare public verificationToken: string;
+  declare public resetToken?: string;
+  declare public resetTokenExpiry?: Date;
   declare public password: string;
   declare public registration: Date;
 
@@ -66,13 +65,21 @@ User.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
+    resetToken: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    resetTokenExpiry: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
   },
   {
     sequelize,
-    tableName: "users",
-    modelName: "User",
+    tableName: 'users',
+    modelName: 'User',
     underscored: true, // gère created_at, updated_at, cohérent avec tes seeds
-  }
+  },
 );
 
 export default User;
