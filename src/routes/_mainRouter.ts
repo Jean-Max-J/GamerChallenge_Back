@@ -9,16 +9,24 @@ import userRoutes from './userRoutes';
 import commentRoutes from './commentRoutes';
 import searchRoutes from './searchRoutes';
 import followRoutes from './followRoutes';
+import voteChallengeRoutes from './voteChallengeRoutes';
+import voteParticipationRoutes from './voteParticipationRoutes';
+import genresRoutes from './genresRoutes';
+import platformsRoutes from './platformsRoutes';
 
 const router = Router();
 
 router.use(authRoutes);
 router.use(routerChallenges);
 router.use(GamesRoutes);
+router.use(genresRoutes);
+router.use(platformsRoutes);
 router.use(participationRoutes);
 router.use(userRoutes);
 router.use(commentRoutes);
 router.use(searchRoutes);
 router.use(followRoutes);
+router.use(voteChallengeRoutes);
+router.use(voteParticipationRoutes);
 
 export default router;

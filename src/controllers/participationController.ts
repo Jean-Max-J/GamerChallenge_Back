@@ -5,8 +5,8 @@ import { ParticipationAttributes } from '../@types/participationAttributes';
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response) => {
   try {
-    const { video_url, user_id, challenge_id } = req.body;
-
+    const { video_url, challenge_id } = req.body;
+    const user_id = req.userId;
     const participation = await Participation.create({
       video_url,
       user_id,

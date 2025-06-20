@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import voteParticipationController from '../controllers/voteParticipationController';
-import { sanitizer } from '../utils/sanitizer';
+import { authenticate } from '../../middlewares/auth';
 
 const router = Router();
 
@@ -12,7 +12,7 @@ const router = Router();
  * @return {VoteParticipationAttributes} 201 - Vote participation successfully created
  * @return {object} 400 - Invalid input data
  */
-router.post('/voteParticipation', sanitizer, voteParticipationController.createVote);
+router.post('/voteParticipation', authenticate, voteParticipationController.createVote);
 
 /**
  * GET /getvoteParticipation
