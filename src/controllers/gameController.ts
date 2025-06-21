@@ -124,7 +124,11 @@ const GameController = {
           { model: Platform, through: { attributes: [] } },
           {
             model: Challenge,
-            include: [{ model: User }, { model: Participation }, { model: VoteChallenge }],
+            include: [
+              { model: User },
+              { model: Participation, include: [{ model: User }] },
+              { model: VoteChallenge },
+            ],
           },
         ],
       });
