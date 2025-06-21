@@ -34,7 +34,14 @@ export async function getCurrentUser(req: Request, res: Response): Promise<void>
           through: { attributes: [] },
         },
         { model: Challenge },
-        { model: Participation },
+        {
+          model: Participation,
+          include: [
+            { model: User },
+            { model: Challenge, include: [{ model: Game }] },
+            { model: VoteParticipation },
+          ],
+        },
       ],
     });
 

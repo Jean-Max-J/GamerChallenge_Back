@@ -5,6 +5,7 @@ import {
   getParticipationById,
 } from '../controllers/participationController';
 import { sanitizer } from '../utils/sanitizer';
+import { authenthicateAndCsrf } from '../../middlewares/auth';
 
 const router = Router();
 
@@ -15,7 +16,7 @@ const router = Router();
  * @param {ParticipationAttributes} request.body.required - Participation data
  * @return {ParticipationAttributes} 200 - Participation successfully created - application/json
  */
-router.post('/participation/create', sanitizer, createParticipation);
+router.post('/participation/create', authenthicateAndCsrf, sanitizer, createParticipation);
 
 /**
  * GET /participations
