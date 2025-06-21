@@ -30,7 +30,6 @@ const sanitizeObject = (obj: Record<string, string | string[]>) => {
 // Fonction pour nettoyer une string
 const sanitizeString = (str: string) => {
   if (str !== 'password' && str !== 'email') {
-    console.log(str.trim().replace(/[<>"'`&]/g, ''));
     return str.trim().replace(/[<>"'`&]/g, '');
   }
   return str;
