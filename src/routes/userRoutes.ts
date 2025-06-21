@@ -33,7 +33,7 @@ router.delete('/user/:id', authenthicateAndCsrf, deleteUserById);
 router.get('/user/profile', authenticate, getCurrentUser);
 
 /**
- * PATCH /user/profil/update
+ * PUT /user/profil/update
  * @summary Update the current user's profile (ID retrieved from auth cookies)
  * @tags User
  * @security bearerAuth
@@ -41,7 +41,7 @@ router.get('/user/profile', authenticate, getCurrentUser);
  * @return {UserAttributes} 200 - Profile updated successfully
  * @return {object} 400 - Invalid input data
  */
-router.patch('/user/profil/update', sanitizer, authenthicateAndCsrf, UpdateProfil);
+router.put('/user/profil/update', sanitizer, authenthicateAndCsrf, UpdateProfil);
 
 /**
  * GET /users
