@@ -14,7 +14,7 @@ export const createChallenge = async (req: Request, res: Response): Promise<void
   try {
     const { title, description, game_id, rules } = req.body;
     const user_id = req.userId;
-
+    console.log(user_id);
     if (!user_id) {
       res.status(500).json('User introuvable');
       return;
@@ -39,35 +39,28 @@ export const createChallenge = async (req: Request, res: Response): Promise<void
 
 export const getAllChallenges = async (req: Request, res: Response) => {
   try {
-     const {
-        sort = 'title',
-        order = 'ASC',
-        limit = '9',
-        offset = '0',
-        random,
-      } = req.query;
-       const parsedLimit = parseInt(limit as string);
-      const parsedOffset = parseInt(offset as string);
+    const { sort = 'title', order = 'ASC', limit = '9', offset = '0', random } = req.query;
+    const parsedLimit = parseInt(limit as string);
+    const parsedOffset = parseInt(offset as string);
 
-    const {count, rows : challenges} = await Challenge.findAndCountAll({
+    const { count, rows: challenges } = await Challenge.findAndCountAll({
       include: [
         { model: User, attributes: ['id', 'username'] },
         { model: Game },
         { model: Participation, include: [{ model: VoteParticipation }] },
         { model: VoteChallenge },
       ],
-       order:
-                //Si on demande un random dans ce cas on randomize l'ordre
-                random === 'true'
-                  ? Sequelize.literal('RANDOM()')
-                  : [[sort as string, (order as string).toUpperCase()]],
-              limit: parsedLimit,
-              offset: parsedOffset,
-              distinct: true,
-            });
-      
-  
-    res.status(200).json({challenges,count});
+      order:
+        //Si on demande un random dans ce cas on randomize l'ordre
+        random === 'true'
+          ? Sequelize.literal('RANDOM()')
+          : [[sort as string, (order as string).toUpperCase()]],
+      limit: parsedLimit,
+      offset: parsedOffset,
+      distinct: true,
+    });
+
+    res.status(200).json({ challenges, count });
   } catch (error) {
     res.status(500).json({ error: (error as Error).message });
   }
