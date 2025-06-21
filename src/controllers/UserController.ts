@@ -5,7 +5,7 @@ import { Request, Response } from 'express';
 import { UserAttributes } from '../@types/userAttributes';
 import { Op } from 'sequelize';
 import { Challenge, Game, VoteParticipation, Participation, User } from '../models/Associations';
-
+import { avatarList } from '../lib/avatar';
 // import { logger } from "../lib/logger";
 
 //* ===================== User profile ==========================
@@ -103,6 +103,12 @@ export async function UpdateProfil(req: Request, res: Response): Promise<void> {
     const { username, firstname, lastname, avatar, email, is_verified, password } =
       req.body as UserAttributes;
 
+    //On verifie au cas ou mais normalement
+    //l'user n'as pas d'autre choix que ceux qu'on lui laisse a disposition
+    if (!avatarList.includes(avatar)) {
+      res.status(400).json({ message: 'Avatar non autorisé' });
+      return;
+    }
     //const profil = await User.findByPk(userId);
     const profilUser = await User.update(
       // On appelle la bdd via la méthode update de Sequelize
