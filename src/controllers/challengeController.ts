@@ -14,7 +14,12 @@ export const createChallenge = async (req: Request, res: Response): Promise<void
   try {
     const { title, description, game_id, rules } = req.body;
     const user_id = req.userId;
-    console.log(user_id);
+
+    if (!title || !description || !rules) {
+      res.status(400).json({ message: "Veuillez remplir tout les champs" });
+      return;
+    }
+
     if (!user_id) {
       res.status(500).json('User introuvable');
       return;
