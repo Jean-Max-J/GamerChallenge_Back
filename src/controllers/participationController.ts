@@ -138,3 +138,19 @@ export const getParticipationById = async (req: Request, res: Response): Promise
     res.status(500).json({ error: (error as Error).message });
   }
 };
+
+// Supprimer une participation
+export const deleteParticipation = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const participation = await Participation.findByPk(id);
+    if (!participation) {
+      res.status(404).json({ error: 'Participation not found' });
+      return;
+    }
+    await participation.destroy();
+    res.status(200).json({ message: 'Participation deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
+  }
+};

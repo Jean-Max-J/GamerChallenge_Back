@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   createParticipation,
+  deleteParticipation,
   getAllParticipations,
   getParticipationById,
   updateParticipation,
@@ -52,5 +53,15 @@ router.get('/participations', getAllParticipations);
  * @return {object} 404 - Participation not found - application/json
  */
 router.get('/participations/:id', getParticipationById);
+
+/**
+ * DELETE /participation/delete
+ * @summary Delete a participation
+ * @tags Participation
+ * @param {number} id.path.required - Participation ID
+ * @return {object} 200 - Participation deleted successfully - application/json
+ * @return {object} 404 - Participation not found - application/json
+ */
+router.delete('/participation/:id', authenthicateAndCsrf, sanitizer, deleteParticipation);
 
 export default router;
