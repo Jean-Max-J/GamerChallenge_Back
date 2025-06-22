@@ -32,7 +32,8 @@ describe('commentController', () => {
 
     it('should create a comment and return 201', async () => {
       const req = {
-        body: { user_id: 1, challenge_id: 2, content: 'Nice!' },
+        body: { challenge_id: 2, content: 'Nice!' },
+        userId: 1,
       } as Request;
 
       // Mock de la fonction create
