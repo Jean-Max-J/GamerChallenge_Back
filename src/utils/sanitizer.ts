@@ -16,7 +16,7 @@ const sanitizeObject = (obj: Record<string, string | string[]>) => {
     const value = obj[key];
 
     if (typeof value === 'string') {
-      if (key !== 'password' && key !== 'email') {
+      if (key !== 'password' && key !== 'email' && key !== 'passwordConfirm') {
         obj[key] = sanitizeString(value);
       }
     } else if (Array.isArray(value)) {
@@ -29,7 +29,7 @@ const sanitizeObject = (obj: Record<string, string | string[]>) => {
 
 // Fonction pour nettoyer une string
 const sanitizeString = (str: string) => {
-  if (str !== 'password' && str !== 'email') {
+  if (str !== 'password' && str !== 'email' && str !== 'passwordConfirm') {
     return str.trim().replace(/[<>"'`&]/g, '');
   }
   return str;
@@ -38,7 +38,7 @@ const sanitizeString = (str: string) => {
 // Fonction pour nettoyer un array
 const sanitizeArray = (arr: string[]) => {
   return arr.map((item) => {
-    if (item !== 'password' && item !== 'email') {
+    if (item !== 'password' && item !== 'email' && item !== 'passwordConfirm') {
       return sanitizeString(item);
     }
     return item;
