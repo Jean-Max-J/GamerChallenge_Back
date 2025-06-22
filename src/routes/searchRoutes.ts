@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { searchByQuery } from '../controllers/searchController';
+import { sanitizer } from '../utils/sanitizer';
 
 const router = Router();
 
@@ -54,6 +55,6 @@ const router = Router();
  * }
  */
 
-router.get('/search', searchByQuery);
+router.get('/search', sanitizer, searchByQuery);
 
 export default router;

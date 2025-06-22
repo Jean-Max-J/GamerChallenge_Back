@@ -46,6 +46,59 @@ export const createParticipation = async (req: Request, res: Response): Promise<
   }
 };
 
+// Mettre à jour une participation
+export const updateParticipation = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { video_url, challenge_id, participation_id } = req.body;
+    const user_id = req.userId;
+
+    if (!user_id) {
+      return;
+    }
+
+    // Vérification des champs obligatoires
+    if (!video_url || !user_id || !challenge_id) {
+      res.status(400).json({
+        error: 'Champs manquants : video_url, user_id, challenge_id sont requis.',
+      });
+      return;
+    }
+
+    // Vérification (optionnelle mais recommandée) : l'utilisateur et le challenge existent-ils ?
+    const user = await User.findByPk(user_id);
+    if (!user) {
+      res.status(404).json({ error: 'Utilisateur introuvable.' });
+      return;
+    }
+
+    const challenge = await Challenge.findByPk(challenge_id);
+    if (!challenge) {
+      res.status(404).json({ error: 'Challenge introuvable.' });
+      return;
+    }
+
+    // Mise à jour de la participation
+    const participation = await Participation.findByPk(participation_id);
+    if (!participation) {
+      res.status(404).json({ error: 'Participation introuvable.' });
+      return;
+    }
+    const isUpdated = await participation.update({
+      video_url,
+      user_id,
+      challenge_id,
+    });
+    if (!isUpdated) {
+      res.status(400).json({ error: 'Participation non mise à jour.' });
+      return;
+    }
+
+    res.status(200).json(participation);
+  } catch (error) {
+    res.status(500).json({ error: (error as Error).message });
+  }
+};
+
 // Liste des participations
 export const getAllParticipations = async (req: Request, res: Response) => {
   const { limit = 10 } = req.query;

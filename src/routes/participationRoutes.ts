@@ -3,6 +3,7 @@ import {
   createParticipation,
   getAllParticipations,
   getParticipationById,
+  updateParticipation,
 } from '../controllers/participationController';
 import { sanitizer } from '../utils/sanitizer';
 import { authenthicateAndCsrf } from '../../middlewares/auth';
@@ -17,6 +18,22 @@ const router = Router();
  * @return {ParticipationAttributes} 200 - Participation successfully created - application/json
  */
 router.post('/participation/create', authenthicateAndCsrf, sanitizer, createParticipation);
+
+/**
+ * PUT /participation/{id}
+ * @summary Met à jour une participation existante
+ * @tags Participation
+ * @param {string} id.path.required - ID de la participation à mettre à jour
+ * @param {object} request.body.required - Données à mettre à jour
+ * @param {string} request.body.video_url.required - URL de la vidéo
+ * @param {number} request.body.challenge_id.required - ID du challenge associé
+ * @param {number} request.body.participation_id.required - ID de la participation
+ * @return {ParticipationAttributes} 200 - Participation mise à jour - application/json
+ * @return {object} 400 - Requête invalide ou participation non mise à jour - application/json
+ * @return {object} 404 - Utilisateur, challenge ou participation introuvable - application/json
+ * @return {object} 500 - Erreur serveur - application/json
+ */
+router.put('/participation/:id', authenthicateAndCsrf, sanitizer, updateParticipation);
 
 /**
  * GET /participations
