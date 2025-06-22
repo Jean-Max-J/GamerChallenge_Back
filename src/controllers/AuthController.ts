@@ -58,7 +58,7 @@ export async function signUp(req: Request, res: Response): Promise<void> {
       email,
       verificationToken,
       password: hashed, // le mdp sera remplacé par le hash généré par argon2
-      is_verified: false, // Je laisse sur false ? le compte ne sera pas vérifié par défaut
+      is_verified: false,
       created_at: new Date(),
       avatar: 'https://cdn-icons-png.flaticon.com/512/149/149071.png',
     });
