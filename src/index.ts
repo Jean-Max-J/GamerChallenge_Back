@@ -6,6 +6,8 @@ import cookieParser from 'cookie-parser';
 import mainRouter from './routes/_mainRouter';
 import { buildSwaggerConfig } from './configs/swagger.conf';
 import expressJSDocSwagger from 'express-jsdoc-swagger';
+import { handleUpgrade } from './websocket/websocketServer';
+import http from 'http';
 
 dotenv.config();
 
@@ -32,7 +34,17 @@ app.use(
 //* Toutes les routes sont appelé dans mainRouter pour garder le index.ts le plus propre possible !
 app.use(mainRouter);
 
-app.listen(Number(PORT), async () => {
+// On crée le serveur HTTP pour permettre le Websocket car express ne supporte pas le Websocket
+//les websockets commencent par un HTTP Upgrade
+const server = http.createServer(app);
+
+// On ajoute le serveur HTTP au serveur WebSocket
+// les websockets envoient une requete special HTTP GET avec un en-tete Upgrade: websocket
+// le server accepte alors la requete et la transforme en WebSocket
+server.on('upgrade', handleUpgrade);
+
+// On lance le serveur
+server.listen(Number(PORT), async () => {
   try {
     await sequelize.authenticate(); // test de la connexion
     console.log('OK connexion réussie !');

@@ -1,6 +1,9 @@
 import { Request, Response } from 'express';
 import { Participation, User, Challenge, VoteParticipation, Game } from '../models/Associations';
 import { ParticipationAttributes } from '../@types/participationAttributes';
+import { getFollowersOfUser } from '../services/follow.service';
+import { notifyUser } from '../websocket/websocketServer';
+import { createNotification } from '../services/notification.service';
 
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response): Promise<void> => {
@@ -39,6 +42,20 @@ export const createParticipation = async (req: Request, res: Response): Promise<
       user_id,
       challenge_id,
     } as ParticipationAttributes);
+
+    // On récupère les followers de l'utilisateur
+    const followers = await getFollowersOfUser(user_id);
+    // On récupère les id des followers
+    const followerIds = followers.map((follower) => follower.follower_id);
+    // On envoie un message a chaque follower
+    followerIds.forEach((followerId) => {
+      notifyUser(followerId, `${user.username} participe au challenge ${challenge.title} !`);
+      createNotification(
+        followerId,
+        user_id,
+        `${user.username} participe au challenge ${challenge.title} !`,
+      );
+    });
 
     res.status(201).json(participation);
   } catch (error) {

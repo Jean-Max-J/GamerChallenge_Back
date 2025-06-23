@@ -16,7 +16,7 @@ export const createChallenge = async (req: Request, res: Response): Promise<void
     const user_id = req.userId;
 
     if (!title || !description || !rules) {
-      res.status(400).json({ message: "Veuillez remplir tout les champs" });
+      res.status(400).json({ message: 'Veuillez remplir tout les champs' });
       return;
     }
 

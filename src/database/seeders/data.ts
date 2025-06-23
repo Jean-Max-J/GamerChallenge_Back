@@ -14,7 +14,8 @@ async function seed() {
         email: 'ragum@ragum.com',
         avatar: 'https://cdn-icons-png.flaticon.com/512/149/149071.png',
         is_verified: true,
-        password: 'hashedPwd1',
+        password:
+          '$argon2id$v=19$m=65536,t=3,p=4$1YwUreGA4cAvP8dGnJ6yJw$XYIjm4OdYufBVZwjGnaQaBZGtDZccogKBkf2Y0Yqn7s',
         created_at: now,
         updated_at: now,
       },
