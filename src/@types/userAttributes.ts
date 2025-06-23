@@ -1,3 +1,5 @@
+import { Group } from '../models/Associations';
+
 export type UserAttributes = {
   id?: number;
   username: string;
@@ -12,4 +14,5 @@ export type UserAttributes = {
   resetTokenExpiry?: Date;
   created_at?: Date;
   updated_at?: Date;
+  groups?: Group[];
 };

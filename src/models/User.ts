@@ -1,6 +1,7 @@
 import { DataTypes, Model } from 'sequelize';
 import sequelize from '../configs/sequelize';
 import { UserAttributes } from '../@types/userAttributes';
+import Group from './Group';
 
 export class User extends Model<UserAttributes> implements UserAttributes {
   declare public id: number;
@@ -15,7 +16,7 @@ export class User extends Model<UserAttributes> implements UserAttributes {
   declare public resetTokenExpiry?: Date;
   declare public password: string;
   declare public registration: Date;
-
+  declare groups?: Group[];
   declare public readonly createdAt: Date;
   declare public readonly updatedAt: Date;
 }

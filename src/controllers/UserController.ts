@@ -4,7 +4,14 @@
 import { Request, Response } from 'express';
 import { UserAttributes } from '../@types/userAttributes';
 import { Op } from 'sequelize';
-import { Challenge, Game, VoteParticipation, Participation, User } from '../models/Associations';
+import {
+  Challenge,
+  Game,
+  VoteParticipation,
+  Participation,
+  User,
+  Group,
+} from '../models/Associations';
 import { avatarList } from '../lib/avatar';
 // import { logger } from "../lib/logger";
 
@@ -31,6 +38,10 @@ export async function getCurrentUser(req: Request, res: Response): Promise<void>
         {
           association: 'followings',
           attributes: ['id', 'username'],
+          through: { attributes: [] },
+        },
+        {
+          association: 'groups',
           through: { attributes: [] },
         },
         { model: Challenge },
@@ -130,7 +141,13 @@ export async function getAllUsers(_req: Request, res: Response): Promise<void> {
   try {
     const allUsers = await User.findAll({
       attributes: { exclude: ['password'] },
-      include: [{ model: Participation, include: [{ model: VoteParticipation }] }],
+      include: [
+        {
+          association: 'groups',
+          through: { attributes: [] },
+        },
+        { model: Participation, include: [{ model: VoteParticipation }] },
+      ],
     });
     res.status(200).json(allUsers);
     return;
@@ -164,6 +181,10 @@ export async function getUserByUsername(req: Request, res: Response): Promise<vo
       where: { username: { [Op.like]: usernameLike } },
       attributes: { exclude: ['password'] },
       include: [
+        {
+          association: 'groups',
+          through: { attributes: [] },
+        },
         {
           model: Participation,
           include: [{ model: VoteParticipation }, { model: Challenge, include: [{ model: Game }] }],

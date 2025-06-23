@@ -1564,6 +1564,205 @@ async function seed() {
       },
     ]);
 
+    await queryInterface.bulkInsert('groups', [
+      {
+        name: 'Les Tryharders du Dimanche',
+        description: 'Un groupe pour ceux qui codent tard, mal, mais avec passion.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Les Bug Hunters',
+        description: 'Ici on ne crée pas de bugs… on les collectionne.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'NoScope Academy',
+        description: 'On ne vise jamais, mais on touche toujours (en rêve).',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Les Farmeurs Anonymes',
+        description: 'Une passion pour les loots inutiles mais brillants.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Alt+F4 Crew',
+        description: 'On ragequit, mais avec élégance.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Clash of Noobs',
+        description: 'Un clan où la stratégie n’a jamais été une option.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Les Survivants de Dark Souls',
+        description: 'Un groupe pour ceux qui aiment souffrir volontairement.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'AFK Champions',
+        description: 'On n’est jamais là, mais on est premiers quand même.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Camping Simulator',
+        description: 'Snipers et campeurs bien planqués depuis 2003.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Pikachu Gang',
+        description: 'Électrisés par la victoire (et les memes).',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Rage Quitters United',
+        description: 'CTRL + ALT + SUPPR notre devise.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Serveur RP en carton',
+        description: 'Roleplay de qualité douteuse, mais assumée.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'GTA Vélib Gang',
+        description: 'On vole des vélos, pas des vies.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'League of Salt',
+        description: 'Plus de sel que de skill.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Battle Royale des Légendes',
+        description: 'Un groupe pour les vrais Apex Legends (ou presque).',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Minecraft Builders Syndicate',
+        description: 'Bloc par bloc, on fait du chef-d’œuvre.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Les Platines de Bronze',
+        description: 'On est classés haut, mais pas dans la tête.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Tetris Warriors',
+        description: 'Empiler les blocs, empiler les skills.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Among Sus',
+        description: 'On est tous imposteurs ici.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Speedrun Café',
+        description: 'Boire un café en finissant un jeu à 300% en 12 minutes.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'VR ou Rien',
+        description: 'La vraie vie commence à 90Hz.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Le Joy-Con Drift Club',
+        description: 'On vise pas droit, mais c’est pas notre faute.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Les Mauvais Perdants',
+        description: 'On perd souvent, mais on crie plus fort.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'NPC Appreciation Society',
+        description: 'Parce que même les PNJ méritent de l’amour.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Guildes Sans Avenir',
+        description: 'On se crée, on recrute, on disparaît.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Fortnite Philosophes',
+        description: 'Construire vite, penser lentement.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Console Wars Veterans',
+        description: 'PS5, Xbox, Switch ? Oui.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: '1HP Club',
+        description: 'Toujours vivant, mais pour combien de temps ?',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Fall Guys Forever',
+        description: 'Tomber avec style.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: '404 Skill Not Found',
+        description: 'L’erreur est humaine. Nous aussi.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+      {
+        name: 'Les Rétro Gamers énervés',
+        description: 'C’était mieux avant. Vraiment.',
+        created_at: new Date(),
+        updated_at: new Date(),
+      },
+    ]);
+    await queryInterface.bulkInsert('group_members', [
+      { user_id: 1, group_id: 1, created_at: new Date(), updated_at: new Date() },
+      { user_id: 2, group_id: 1, created_at: new Date(), updated_at: new Date() },
+      { user_id: 3, group_id: 2, created_at: new Date(), updated_at: new Date() },
+      { user_id: 4, group_id: 2, created_at: new Date(), updated_at: new Date() },
+      { user_id: 5, group_id: 3, created_at: new Date(), updated_at: new Date() },
+      { user_id: 6, group_id: 3, created_at: new Date(), updated_at: new Date() },
+      { user_id: 7, group_id: 4, created_at: new Date(), updated_at: new Date() },
+      { user_id: 8, group_id: 4, created_at: new Date(), updated_at: new Date() },
+    ]);
+
     console.log('✅ Seed completed');
   } catch (error) {
     console.error('❌ Seed failed:', error);
