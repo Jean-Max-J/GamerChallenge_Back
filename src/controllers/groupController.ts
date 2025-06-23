@@ -115,21 +115,15 @@ export const getGroupById = async (req: Request, res: Response) => {
   try {
     const { groupId } = req.params;
 
-    // Check if the user is a member of the group
-    const isMember = await GroupMember.findOne({
-      where: { user_id: req.userId, group_id: groupId },
-    });
-
-    if (!isMember) {
-      res.status(403).json({ message: 'Accès interdit à ce groupe' });
-      return;
-    }
-
     const group = await Group.findByPk(groupId, {
       include: [
         {
           model: User,
-          through: { attributes: ['role'] },
+          as: 'members',
+          through: {
+            attributes: ['role'],
+          },
+          attributes: ['id', 'username', 'avatar'],
         },
       ],
     });

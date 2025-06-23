@@ -11,6 +11,7 @@ import Follow from './Follow';
 import { Notification } from './Notification';
 import Group from './Group';
 import GroupMember from './GroupMember';
+import { GroupMessage } from './GroupMessage';
 
 // === Relation 1-N : Un utilisateur propose plusieurs défis ===
 User.hasMany(Challenge, { foreignKey: 'user_id' });
@@ -121,6 +122,17 @@ Group.belongsToMany(User, {
   otherKey: 'user_id',
   as: 'members',
 });
+// ==========================================================================
+
+// === Group <-> GroupMessage ===
+
+Group.hasMany(GroupMessage, { foreignKey: 'group_id', as: 'Messages' });
+GroupMessage.belongsTo(Group, { foreignKey: 'group_id' });
+
+User.hasMany(GroupMessage, { foreignKey: 'user_id', as: 'SentMessages' });
+GroupMessage.belongsTo(User, { foreignKey: 'user_id', as: 'sender' });
+
+// ==========================================================================
 
 export {
   Challenge,
@@ -135,4 +147,5 @@ export {
   Notification,
   Group,
   GroupMember,
+  GroupMessage,
 };

@@ -4,6 +4,9 @@ import url from 'url';
 import WebSocket from 'ws';
 import { WebSocketServer } from 'ws';
 
+// ! TODO - Chercher pourquoi les notifs des participations ne sont plus fonctionnel
+// ! et pourquoi celui uqi envoi un message dans le chat recois des notifs a son propre nom
+
 // Map de clients avec l'id de l'utilisateur et la liste des sockets liés à l'utilisateur
 // tres utile car l'utilisateur peut se connecter avec plusieurs appareils différents
 // et on peut ainsi envoyer des messages a un utilisateur sur tous ses appareils
