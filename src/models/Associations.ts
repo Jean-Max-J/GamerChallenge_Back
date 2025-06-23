@@ -93,22 +93,14 @@ User.belongsToMany(User, {
 // ==========================================================================
 
 // === Relation N-N : User qui reçoit des notifications <-> User qui envoie des notifications ===
-User.belongsToMany(User, {
-  through: Notification,
-  as: 'followers_notifications',
-  foreignKey: 'user_id',
-  otherKey: 'notification_id',
-});
 
-User.belongsToMany(User, {
-  through: Notification,
-  as: 'followed_notifications',
-  foreignKey: 'user_id',
-  otherKey: 'notification_id',
-});
+//Celui qui reçois
+User.hasMany(Notification, { foreignKey: 'follower_id', as: 'notifications' });
+Notification.belongsTo(User, { foreignKey: 'follower_id', as: 'follower' });
 
-User.hasMany(Notification, { foreignKey: 'user_id' });
-Notification.belongsTo(User, { foreignKey: 'user_id' });
+// Celui qui envoi
+User.hasMany(Notification, { foreignKey: 'followed_id', as: 'generatedNotifications' });
+Notification.belongsTo(User, { foreignKey: 'followed_id', as: 'followed' });
 
 export {
   Challenge,
@@ -120,4 +112,5 @@ export {
   VoteChallenge,
   VoteParticipation,
   Comment,
+  Notification,
 };

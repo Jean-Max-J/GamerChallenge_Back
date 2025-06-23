@@ -1,6 +1,5 @@
-import { Notification } from '../models/Notification';
 import { Request, Response } from 'express';
-import { User } from '../models/User';
+import { User, Notification } from '../models/Associations';
 
 export const getAllNotifications = async (req: Request, res: Response) => {
   try {
@@ -10,10 +9,16 @@ export const getAllNotifications = async (req: Request, res: Response) => {
       res.status(404).json({ message: 'Utilisateur non trouvé' });
       return;
     }
-
     const notifications = await Notification.findAll({
       where: { follower_id: user_id },
-      include: [{ model: User, attributes: ['username'] }],
+      include: [
+        {
+          model: User,
+          as: 'followed',
+          attributes: ['id', 'username'],
+        },
+      ],
+      order: [['created_at', 'DESC']],
     });
     res.status(200).json(notifications);
   } catch (error) {
