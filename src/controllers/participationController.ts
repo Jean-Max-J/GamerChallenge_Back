@@ -3,6 +3,7 @@ import { Participation, User, Challenge, VoteParticipation, Game } from '../mode
 import { ParticipationAttributes } from '../@types/participationAttributes';
 import { getFollowersOfUser } from '../services/follow.service';
 import { notifyUser } from '../websocket/websocketServer';
+import { createNotification } from '../services/notification.service';
 
 // Créer une participation
 export const createParticipation = async (req: Request, res: Response): Promise<void> => {
@@ -49,6 +50,11 @@ export const createParticipation = async (req: Request, res: Response): Promise<
     // On envoie un message a chaque follower
     followerIds.forEach((followerId) => {
       notifyUser(followerId, `${user.username} participe au challenge ${challenge.title} !`);
+      createNotification(
+        followerId,
+        user_id,
+        `${user.username} participe au challenge ${challenge.title} !`,
+      );
     });
 
     res.status(201).json(participation);

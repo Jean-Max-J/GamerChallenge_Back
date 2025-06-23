@@ -8,6 +8,7 @@ import VoteChallenge from './VoteChallenge';
 import VoteParticipation from '../models/VoteParticipation';
 import Comment from './Comment';
 import Follow from './Follow';
+import { Notification } from './Notification';
 
 // === Relation 1-N : Un utilisateur propose plusieurs défis ===
 User.hasMany(Challenge, { foreignKey: 'user_id' });
@@ -90,6 +91,24 @@ User.belongsToMany(User, {
   otherKey: 'following_id',
 });
 // ==========================================================================
+
+// === Relation N-N : User qui reçoit des notifications <-> User qui envoie des notifications ===
+User.belongsToMany(User, {
+  through: Notification,
+  as: 'followers_notifications',
+  foreignKey: 'user_id',
+  otherKey: 'notification_id',
+});
+
+User.belongsToMany(User, {
+  through: Notification,
+  as: 'followed_notifications',
+  foreignKey: 'user_id',
+  otherKey: 'notification_id',
+});
+
+User.hasMany(Notification, { foreignKey: 'user_id' });
+Notification.belongsTo(User, { foreignKey: 'user_id' });
 
 export {
   Challenge,

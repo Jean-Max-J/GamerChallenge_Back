@@ -13,10 +13,12 @@ import voteChallengeRoutes from './voteChallengeRoutes';
 import voteParticipationRoutes from './voteParticipationRoutes';
 import genresRoutes from './genresRoutes';
 import platformsRoutes from './platformsRoutes';
+import notificationRoutes from './notificationRoutes';
 
 const router = Router();
 
 router.use(authRoutes);
+router.use(notificationRoutes);
 router.use(routerChallenges);
 router.use(GamesRoutes);
 router.use(genresRoutes);
