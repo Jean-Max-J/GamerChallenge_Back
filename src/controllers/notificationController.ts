@@ -1,5 +1,6 @@
 import { Notification } from '../models/Notification';
 import { Request, Response } from 'express';
+import { User } from '../models/User';
 
 export const getAllNotifications = async (req: Request, res: Response) => {
   try {
@@ -10,7 +11,10 @@ export const getAllNotifications = async (req: Request, res: Response) => {
       return;
     }
 
-    const notifications = await Notification.findAll({ where: { follower_id: user_id } });
+    const notifications = await Notification.findAll({
+      where: { follower_id: user_id },
+      include: [{ model: User, attributes: ['username'] }],
+    });
     res.status(200).json(notifications);
   } catch (error) {
     console.error(error);
