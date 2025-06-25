@@ -17,6 +17,7 @@ CREATE TABLE users (
   is_verified BOOLEAN NOT NULL DEFAULT FALSE,
   password VARCHAR(255) NOT NULL,
   registration TIMESTAMP NOT NULL DEFAULT NOW()
+  
 );
 
 -- Table des jeux

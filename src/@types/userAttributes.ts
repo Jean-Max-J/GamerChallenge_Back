@@ -6,6 +6,7 @@ export type UserAttributes = {
   firstname: string;
   lastname: string;
   avatar: string;
+  stream: string;
   email: string;
   is_verified: boolean;
   verificationToken: string;
