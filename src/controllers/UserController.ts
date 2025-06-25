@@ -111,7 +111,7 @@ export async function UpdateProfil(req: Request, res: Response): Promise<void> {
 
     // On liste les champs que l'user peut modifier
     // On précise que ces données sont stockés dans le typage UserAttributes
-    const { username, firstname, lastname, avatar, email, is_verified, password } =
+    const { username, firstname, lastname, avatar, email, is_verified, password ,stream} =
       req.body as UserAttributes;
 
     //On verifie au cas ou mais normalement
@@ -123,7 +123,7 @@ export async function UpdateProfil(req: Request, res: Response): Promise<void> {
     //const profil = await User.findByPk(userId);
     const profilUser = await User.update(
       // On appelle la bdd via la méthode update de Sequelize
-      { username, firstname, lastname, avatar, email, is_verified, password },
+      { username, firstname, lastname, avatar, email, is_verified, password,stream },
       { where: { id: userId } },
     ); // On précise que l'id se trouve dans userId dans la bdd
 

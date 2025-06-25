@@ -10,7 +10,7 @@ export class User extends Model<UserAttributes> implements UserAttributes {
   declare public lastname: string;
   declare public email: string;
   declare public avatar: string;
-  delcare public stream:string;
+  declare public stream: string;
   declare public is_verified: boolean;
   declare public verificationToken: string;
   declare public resetToken?: string;
